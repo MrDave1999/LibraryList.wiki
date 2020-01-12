@@ -54,7 +54,7 @@
 
 ### <a name="linkedlist"></a> Funciones(LinkedList):
 #### <a name="newlinked"></a> newLinkedList
- - **Nota**: El identificador `newLinkedList` es una macro, por lo tanto, cada vez que uses la macro, en realidad estarás invocando a la función [__newObject__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L20).
+ - **Nota**: El identificador `newLinkedList` es una macro, por lo tanto, cada vez que uses la macro, en realidad estarás invocando a la función [__new__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L9).
 
  - **Descripción:** Crea un objeto de tipo `LinkedList`. Los miembros de la estructura `LinkedList` son:
 
@@ -86,6 +86,8 @@ int main(void)
 	return 0;
 }
 ```
+
+ - [Volver al índice](#indice)
 
 #### <a name="getlk"></a> getLK
  - **Descripción:** Obtiene la referencia de un objeto, a través del nodo.
@@ -124,6 +126,8 @@ int main(void)
 	return 0;
 }
 ```
+
+ - [Volver al índice](#indice)
 
 #### <a name="setlk"></a> setLK
  - **Descripción:** Inserta una nueva referencia de un objeto en un determinado nodo.
@@ -171,6 +175,8 @@ int main(void)
 	return 0;
 }
 ```
+
+ - [Volver al índice](#indice)
 
 #### <a name="clearlk"></a> clearLK
  - **Descripción:** Libera la memoria de todos los nodos actuales de una lista enlazada.
@@ -222,6 +228,8 @@ int main(void)
 }
 ```
 
+ - [Volver al índice](#indice)
+
 #### <a name="addlk"></a> addLK
  - **Descripción:** Añade al final de la lista enlazada una nueva referencia de un objeto.
 
@@ -233,7 +241,7 @@ int main(void)
  - **Valor de retorno:** Retorna `NULL` si hubo una falla en la asignación de memoria, de lo contrario, devuelve la dirección base (la del primer elemento) del objeto.
 
  - **Ejemplo de uso:**
-```
+```C
 #include <stdio.h>
 #include <LinkedList.h>
 
@@ -265,7 +273,10 @@ int main(void)
 }
 ```
 
+ - [Volver al índice](#indice)
+
 #### <a name="removelk"></a> removeLK
+ - **Nota:** La función comparativa debe retornar `1` o `0` y debe tener únicamente un parámetro de tipo `void*`.
  - **Descripción:** Elimina un determinado nodo de la lista enlazada.
 
  - **Parámetros:** `(LinkedList* lk, int(*funcComparator)(void*), const uint8_t option)`
@@ -331,6 +342,8 @@ int main(void)
 }
 ```
 
+ - [Volver al índice](#indice)
+
 #### <a name="iremovelk"></a> iremoveLK
  - **Descripción:** Elimina un determinado nodo de una lista enlazada a través de una posición/índice.
 
@@ -339,34 +352,232 @@ int main(void)
    - `LinkedList* lk`: Recibe la dirección base del objeto de tipo `LinkedList`.
    - `size_t index`: Recibe la posición del nodo a eliminar.
 
- - **Valor de retorno:**
+ - **Valor de retorno:** Retorna `1` si el nodo no existe, de lo contrario, devuelve `0`.
 
  - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <LinkedList.h>
+
+struct A
+{
+	int x;
+};
+
+void* newA(int x)
+{
+	struct A* a;
+	if ((a = newObject(struct A)) == NULL)
+	{
+		printf("Hubo una falla en la asignación");
+		return NULL;
+	}
+	a->x = x;
+	return a;
+}
+
+int main(void)
+{
+	LinkedList* lk = newLinkedList();
+	addLK(lk, newA(10));
+	addLK(lk, newA(12));
+	addLK(lk, newA(10));
+	addLK(lk, newA(10));
+	addLK(lk, newA(44));
+	if (addLK(lk, newA(12)))
+		return 1;
+	iremoveLK(lk, 0);
+	iremoveLK(lk, 5);
+	iremoveLK(lk, 2);
+	forLK(A, a, lk)
+		printf("%d\n", a->x);
+	/*
+		Resultado:
+		12, 10, 44, 12
+	*/
+	freeALL();
+	return 0;
+}
+```
+
+ - [Volver al índice](#indice)
+
 #### <a name="findlk"></a> findLK
- - **Descripción:**
+ - **Nota:** La función comparativa debe retornar `1` o `0` y debe tener únicamente un parámetro de tipo `void*`.
+ - **Descripción:** Busca un determinado nodo en una lista enlazada.
 
- - **Parámetros:**
+ - **Parámetros:** `LinkedList* lk, int(*funcComparator)(void*)`
 
- - **Valor de retorno:**
+   - `LinkedList* lk`: Recibe la dirección base del objeto de tipo `LinkedList`.
+   - `int(*funcComparator)(void*)`: Recibe la referencia de una función comparativa, de esto depende que la función `findLK` pueda buscar el objeto. 
+
+ - **Valor de retorno:** Retorna `NULL` si el objeto no se encuentra en la lista enlazada, de lo contrario, devuelve la dirección base del objeto encontrado.
 
  - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <string.h>
+#include <LinkedList.h>
+
+struct Persona
+{
+	const char* nombre;
+	int edad;
+};
+
+const char* nname;
+
+void* newPersona(const char* nombre, int edad)
+{
+	struct Persona* per;
+	if ((per = newObject(struct Persona)) == NULL)
+	{
+		printf("Hubo una falla en la asignación");
+		return NULL;
+	}
+	per->nombre = nombre;
+	per->edad = edad;
+	return per;
+}
+
+int compare(void* p)
+{
+	return !strcmp(((struct Persona*)p)->nombre, nname) ? (1) : (0);
+}
+
+int main(void)
+{
+	LinkedList* lk = newLinkedList();
+	Persona* per;
+	addLK(lk, newPersona("David", 5));
+	addLK(lk, newPersona("Jose", 15));
+	addLK(lk, newPersona("Pepe", 25));
+	addLK(lk, newPersona("Josue", 35));
+	addLK(lk, newPersona("Karina", 45));
+	if (addLK(lk, newPersona("David", 55)))
+		return 1;
+	nname = "Karina";
+	per = (Persona*)findLK(lk, compare);
+	printf("Nombre: %s, Edad: %d\n", per->nombre, per->edad);
+	nname = "Josue";
+	per = (Persona*)findLK(lk, compare);
+	printf("Nombre: %s, Edad: %d\n", per->nombre, per->edad);
+	nname = "Guillermo";
+	if (findLK(lk, compare) == NULL)
+		printf("No se encontro a esa persona en la lista!\n");
+	/*
+		Resultado por pantalla:
+		Nombre: Karina, Edad: 45
+		Nombre: Josue, Edad: 35
+		No se encontro a esa persona en la lista!
+	*/
+	freeALL();
+	return 0;
+}
+```
+
+ - [Volver al índice](#indice)
+
 #### <a name="forlk"></a> forLK
 
+El identificador `forLK` es un bucle que se lo usa expresamente para recorrer una lista enlazada. 
+
+Por ejemplo, en Java para recorrer un `LinkedList` se lo haría de esta forma:
+```Java
+for(Persona per : listaPersonas)
+{
+    System.out.println("Nombre: " + per.getNombre());
+}
+```
+En lenguaje C (usando `LinkedList.h`) sería:
+```C
+forLK(Persona, per, listaPersonas)
+{
+    printf("Nombre: ", per->nombre);
+}
+```
+
+ - [Volver al índice](#indice)
 
 ### <a name="memory"></a> MemoryManagament:
 #### <a name="freeall"></a> freeALL
- - **Descripción:**
+ - **Descripción:** Libera todos los recursos de memoria. Esta función se encarga de liberar todas las estructuras de datos que estén en la RAM, también libera los objetos de tipo `LinkedList` y `ArrayList`.
 
- - **Parámetros:**
+ - **Parámetros:** Vació.
 
- - **Valor de retorno:**
+ - **Valor de retorno:** Vacío.
 
  - **Ejemplo de uso:**
+```C
+#include <ArrayList.h>
+#include <LinkedList.h>
+
+struct B
+{
+	int x, y;
+};
+
+int main(void)
+{
+	LinkedList* lk = newLinkedList();
+	ArrayList* al = newArrayList();
+	addAL(al, newObject(struct B));
+	addAL(al, newObject(struct B));
+	addLK(lk, newObject(struct B));
+	addLK(lk, newObject(struct B));
+	freeALL();
+	return 0;
+}
+``` 
+
+ - [Volver al índice](#indice)
+
 #### <a name="newobject"></a> newObject
- - **Descripción:**
+ - **Nota**: El identificador `newObject` es una macro, por lo tanto, cada vez que uses la macro, en realidad estarás invocando a la función [__newObject__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L20).
 
- - **Parámetros:**
+ - **Descripción:** Crea un objeto dinámico de cualquier tipo.
 
- - **Valor de retorno:**
+ - **Parámetros:** `(type)`:
+
+   - `type`: Recibe el nombre del tipo.
+
+ - **Valor de retorno:** Retorna `NULL` si hubo una falla en la asignación de memoria, de lo contrario, devuelve la dirección base del objeto.
 
  - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <ArrayList.h>
+#include <LinkedList.h>
+
+struct B
+{
+	int x, y;
+};
+
+void* newB(int x, int y)
+{
+	B* b;
+	if ((b = newObject(struct B)) == NULL)
+	{
+		printf("Error: No se pudo reservar memoria.");
+		return NULL;
+	}
+	b->x = x;
+	b->y = y;
+	return b;
+}
+
+int main(void)
+{
+	LinkedList* lk = newLinkedList();
+	ArrayList* al = newArrayList();
+	addAL(al, newB(1, 24));
+	addAL(al, newB(12, 25));
+	addLK(lk, newB(13, 25));
+	addLK(lk, newB(14, 26));
+	freeALL();
+	return 0;
+} 
+```
+
+ - [Volver al índice](#indice)
