@@ -14,6 +14,8 @@
   - [forAL](#foral)
 
 ### <a name="arraylist"></a> Funciones(ArrayList):
+La forma como se implementó esta estructura de datos, fue a través de un arreglo dinámico de punteros, donde cada puntero del vector apuntaría a la dirección base de un objeto reservado dinámicamente.
+
 #### <a name="newarray"></a> newArrayList
  - **Nota**: El identificador `newArrayList` es una macro, por lo tanto, cada vez que uses la macro, en realidad estarás invocando a la función [__new__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L9).
 
