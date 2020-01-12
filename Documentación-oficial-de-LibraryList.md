@@ -58,9 +58,9 @@
 
  - **Descripción:** Crea un objeto de tipo `LinkedList`. Los miembros de la estructura `LinkedList` son:
 
-   - pBegin: Guarda la referencia del nodo inicial de la lista enlazada.
-   - pEnd: Guarda la referencia del nodo final de la lista enlazada.
-   - count: Obtiene la cantidad de nodos/elementos actuales de la lista enlazada.
+   - `pBegin`: Guarda la referencia del nodo inicial de la lista enlazada.
+   - `pEnd`: Guarda la referencia del nodo final de la lista enlazada.
+   - `count`: Obtiene la cantidad de nodos/elementos actuales de la lista enlazada.
 
  - **Parámetros:** vacío.
 
@@ -179,6 +179,8 @@ int main(void)
  - [Volver al índice](#indice)
 
 #### <a name="clearlk"></a> clearLK
+ - **Nota:** La función libera la memoria automáticamente si llegara haber un fallo en la asignación de memoria.
+
  - **Descripción:** Libera la memoria de todos los nodos actuales de una lista enlazada.
 
  - **Parámetros:** `(void* lk)`
@@ -281,7 +283,7 @@ int main(void)
 
  - **Parámetros:** `(LinkedList* lk, int(*funcComparator)(void*), const uint8_t option)`
 
-   -  `LinkedList* lk`: Recibe la dirección base del objeto de tipo `LinkedList`
+   -  `LinkedList* lk`: Recibe la dirección base del objeto de tipo `LinkedList`.
    -  `int(*funcComparator)(void*)`: Recibe la referencia de una función comparativa. Este parámetro es sumamente importante, debido a que, la función `removeLK` internamente invocará dicha función para poder comparar el atributo(miembro) de un objeto con cualquier variable.
    -  `const uint8_t option`: Recibe dos valores, un `ALL` si se quiere eliminar un elemento en la cual aparezca más de una ocasión en la lista. Si recibe `ONE`, la función solo eliminará el primer elemento que aparezca en la lista.
 
