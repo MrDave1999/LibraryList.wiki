@@ -116,7 +116,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 #### <a name="setal"></a> setAL
- - **Descripción:** Inserta una nueva referencia de un objeto en un determinada posición de la lista.
+ - **Descripción:** Inserta una nueva referencia de un objeto en una determinada posición de la lista.
 
  - **Parámetros:** `(ArrayList* al, size_t index, void* newObject)`
 
@@ -397,7 +397,7 @@ int main(void)
    - `ArrayList* al`: Recibe la dirección base del objeto de tipo `ArrayList`.
    - `size_t index`: Recibe la posición del elemento a eliminar.
 
- - **Valor de retorno:** Retorna `1` si el nodo no existe, de lo contrario, devuelve `0`.
+ - **Valor de retorno:** Retorna `1` si el elemento no existe, de lo contrario, devuelve `0`.
 
  - **Ejemplo de uso:**
 ```C
@@ -524,7 +524,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 #### <a name="foral"></a> forAL
-El identificador `forAL` es un bucle que se lo usa expresamente para recorrer una lista enlazada. 
+El identificador `forAL` es un bucle que se lo usa expresamente para recorrer una lista de objetos. 
 
 Por ejemplo, en Java para recorrer un `ArrayList` se lo haría de esta forma:
 ```Java
