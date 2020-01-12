@@ -179,8 +179,6 @@ int main(void)
  - [Volver al índice](#indice)
 
 #### <a name="clearlk"></a> clearLK
- - **Nota:** La función libera la memoria automáticamente si llegara haber un fallo en la asignación de memoria.
-
  - **Descripción:** Libera la memoria de todos los nodos actuales de una lista enlazada.
 
  - **Parámetros:** `(void* lk)`
@@ -233,6 +231,8 @@ int main(void)
  - [Volver al índice](#indice)
 
 #### <a name="addlk"></a> addLK
+ - **Nota:** La función libera la memoria automáticamente si llegara haber un fallo en la asignación de memoria.
+
  - **Descripción:** Añade al final de la lista enlazada una nueva referencia de un objeto.
 
  - **Parámetros:** `(LinkedList* lk, void* newObject)`
