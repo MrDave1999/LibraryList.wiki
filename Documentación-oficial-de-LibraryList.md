@@ -1030,9 +1030,9 @@ int main(void)
 
  - **Descripción:** Crea un objeto dinámico de cualquier tipo.
 
- - **Parámetros:** `(type)`:
+ - **Parámetros:** `(type)`
 
-   - `type`: Recibe el nombre del tipo.
+   - `type`: Recibe el nombre de una estructura.
 
  - **Valor de retorno:** Retorna `NULL` si hubo una falla en la asignación de memoria, de lo contrario, devuelve la dirección base del objeto.
 
