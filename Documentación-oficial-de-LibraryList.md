@@ -80,7 +80,7 @@ int main(void)
 
  - **Parámetros:** `(ArrayList* al, size_t index)`
 
-   - `ArrayList* al`: Recibe la dirección de memoria del primer elemento de un objeto de tipo `ArrayList`.
+   - `ArrayList* al`: Recibe la dirección base de un objeto de tipo `ArrayList`.
    - `size_t index`: Recibe la posición del elemento.
 
  - **Valor de retorno:** Retorna `NULL` si se ingresó un índice que no existe en la lista, de lo contrario, devuelve la dirección base del objeto.
@@ -120,7 +120,7 @@ int main(void)
 
  - **Parámetros:** `(ArrayList* al, size_t index, void* newObject)`
 
-   - `ArrayList* al`: Recibe la dirección de memoria del primer elemento de un objeto de tipo `ArrayList`.
+   - `ArrayList* al`: Recibe la dirección base de un objeto de tipo `ArrayList`.
    - `size_t index`: Recibe la posición del elemento en la cual se va asignar la nueva referencia de un objeto.
    - `void* newObject`: Recibe la nueva dirección base (referencia) de un objeto.
 
