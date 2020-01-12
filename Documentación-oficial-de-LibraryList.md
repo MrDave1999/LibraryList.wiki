@@ -131,7 +131,7 @@ int main(void)
  - **Parámetros:** `(LinkedList* lk, size_t index, void* newObject)`
 
    - `LinkedList* lk`: Recibe la dirección de memoria del primer elemento de un objeto de tipo `LinkedList`.
-   - `size_t index`: Recibe la posición del nodo.
+   - `size_t index`: Recibe la posición del nodo en la cual se va asignar la nueva referencia de un objeto.
    - `void* newObject`: Recibe la nueva dirección base (referencia) de un objeto.
 
  - **Valor de retorno:** Retorna `NULL` si se ingresó un índice que no existe en la lista enlazada, de lo contrario, devuelve la dirección base del objeto.
@@ -266,7 +266,7 @@ int main(void)
 ```
 
 #### <a name="removelk"></a> removeLK
- - **Descripción:** Elimina un determinado objeto de la lista enlazada.
+ - **Descripción:** Elimina un determinado nodo de la lista enlazada.
 
  - **Parámetros:** `(LinkedList* lk, int(*funcComparator)(void*), const uint8_t option)`
 
@@ -332,9 +332,12 @@ int main(void)
 ```
 
 #### <a name="iremovelk"></a> iremoveLK
- - **Descripción:**
+ - **Descripción:** Elimina un determinado nodo de una lista enlazada a través de una posición/índice.
 
- - **Parámetros:**
+ - **Parámetros:** `(LinkedList* lk, size_t index)`
+   
+   - `LinkedList* lk`: Recibe la dirección base del objeto de tipo `LinkedList`.
+   - `size_t index`: Recibe la posición del nodo a eliminar.
 
  - **Valor de retorno:**
 
