@@ -45,7 +45,7 @@ int main(void)
 	}
 	//Libera el objeto ArrayList de manera individual
 	freeObjectAL(al3);
-	iremoveLK(al, 5);
+	iremoveAL(al, 5);
 	freeALL();
 	return 0;
 }
