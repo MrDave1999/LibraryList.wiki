@@ -50,7 +50,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 #### <a name="newlinked"></a> newLinkedList
- - **Nota**: El identificador `newLinkedList` es una macro, por lo tanto, cada vez que uses la macro, en realidad estarás invocando a la función [__new__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L9).
+ - **Nota**: El identificador `newLinkedList` es una macro, por lo tanto, cada vez que la uses, en realidad estarás invocando a la función [__new__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L9).
 
  - **Descripción:** Crea un objeto de tipo `LinkedList`. Los miembros de la estructura `LinkedList` son:
 
