@@ -2,6 +2,7 @@
 
 - [ArrayList](#arraylist)
 
+  - [freeObjectAL](#freeobjectal)
   - [newArrayList](#newarray)
   - [getAL](#getal)
   - [setAL](#setal)
@@ -16,12 +17,48 @@
 ### <a name="arraylist"></a> Funciones(ArrayList):
 La forma como se implementó esta estructura de datos, fue a través de un arreglo dinámico de punteros, donde cada puntero del vector apuntaría a la dirección base de un objeto reservado dinámicamente.
 
+#### <a name="freeobjectal"></a> freeObjectAL
+ - **Nota**: El identificador `freeObjectAL` es una macro, por lo tanto, cada vez que la uses, en realidad estarás invocando a la función [freeObject](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L36).
+
+ - **Descripción:** Libera un objeto de tipo `ArrayList` de forma individual. Adicionalmente, esta función también se encarga de liberar la lista de objetos si es que está creada.
+
+ - **Parámetros:**
+
+   - `objectAL`: Recibe un puntero de tipo `ArrayList`.
+
+ - **Valor de retorno:** -.
+
+ - **Ejemplo de uso:**
+```C
+typedef struct A { int x; }A;
+
+int main(void)
+{
+	ArrayList* al = newArrayList();
+	ArrayList* al2 = newArrayList();
+	ArrayList* al3 = newArrayList();
+	for (int i = 0; i != 10; ++i)
+	{
+		addAL(al, newObject(A));
+		if(addAL(al2, newObject(A)))
+                    return 1;
+	}
+	//Libera el objeto ArrayList de manera individual
+	freeObjectAL(al3);
+	iremoveLK(al, 5);
+	freeALL();
+	return 0;
+}
+```
+
+ - [Volver al índice](#indice)
+
 #### <a name="newarray"></a> newArrayList
- - **Nota**: El identificador `newArrayList` es una macro, por lo tanto, cada vez que uses la macro, en realidad estarás invocando a la función [__new__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L9).
+ - **Nota**: El identificador `newArrayList` es una macro, por lo tanto, cada vez que la uses, en realidad estarás invocando a la función [__new__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L9).
 
  - **Descripción:** Crea un objeto de tipo `ArrayList`. Los miembros de la estructura `ArrayList` son:
 
-   - `ptr`: Guarda la dirección base de la lista de objetos.
+   - `ptr`: Guarda la dirección base (la del primer elemento) de la lista de objetos (internamente se lo implementa como un arreglo de punteros).
    - `capacity`: Obtiene la capacidad máxima de elementos que puede tener la lista.
    - `count`: Obtiene la cantidad de elementos actuales de la lista.
 
