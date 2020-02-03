@@ -1,5 +1,6 @@
 - [LinkedList](#linkedlist)
 
+  - [freeObjectLK](#freeobjectlk)
   - [newLinkedList](#newlinked)
   - [getLK](#getlk)
   - [setLK](#setlk)
@@ -12,6 +13,41 @@
 
 ### <a name="linkedlist"></a> Funciones(LinkedList):
 La manera como se implementó esta estructura de datos, fue a través de una lista enlazada simple, donde cada nodo contendría un puntero genérico, en la cual se almacenaría la dirección base de un objeto reservado de forma dinámica.
+
+#### <a name="freeobjectlk"></a> freeObjectLK
+ - **Nota**: El identificador `freeObjectLK` es una macro, por lo tanto, cada vez que la uses, en realidad estarás invocando a la función [freeObject](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L36).
+
+ - **Descripción:** Libera un objeto de tipo `LinkedList` de forma individual. Adicionalmente, esta función también se encarga de liberar la lista enlazada si es que está creada.
+
+ - **Parámetros:**
+
+   - `objectLK`: Recibe un puntero de tipo `LinkedList`.
+
+ - **Valor de retorno:** -.
+
+ - **Ejemplo de uso:**
+```C
+typedef struct A { int x; }A;
+
+int main(void)
+{
+	LinkedList* lk = newLinkedList();
+	LinkedList* lk2 = newLinkedList();
+	LinkedList* lk3 = newLinkedList();
+	for (int i = 0; i != 10; ++i)
+	{
+		addLK(lk, newObject(A));
+		addLK(lk2, newObject(A));
+	}
+	//Libera el objeto LinkedList
+	freeObjectLK(lk3);
+	iremoveLK(lk, 5);
+	freeALL();
+	return 0;
+}
+```
+
+ - [Volver al índice](#indice)
 
 #### <a name="newlinked"></a> newLinkedList
  - **Nota**: El identificador `newLinkedList` es una macro, por lo tanto, cada vez que uses la macro, en realidad estarás invocando a la función [__new__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L9).
