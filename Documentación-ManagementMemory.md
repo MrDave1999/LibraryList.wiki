@@ -1,5 +1,5 @@
 ### MemoryManagament:
-La manera como se implementó la administración de memoria del `LinkedList` y `ArrayList` fue a través de una lista enlazada simple, donde cada nodo tendría un puntero en la cual apuntaría a la dirección base de un objeto de tipo `LinkedList` o `ArrayList`. De este modo se pudo registrar todas las referencias de cada estructura de datos utilizada en el programa, para que cuando termine su ejecución se libere de forma general sin la necesidad que el usuario se preocupe por la liberación de memoria.
+La manera como se implementó la administración de memoria del `LinkedList` y `ArrayList` fue a través de una lista enlazada simple, donde cada nodo tendría un puntero en la cual apuntaría a la dirección base de un objeto de tipo `LinkedList` o `ArrayList`. De este modo se pudo registrar todas las referencias de cada estructura de datos utilizada en el programa, para que cuando termine su ejecución se libere de forma general sin la necesidad que el usuario se preocupe por la liberación de memoria de forma individual.
 
 #### freeALL
  - **Descripción:** Libera todos los recursos de memoria. Esta función se encarga de liberar todas las estructuras de datos que estén en la RAM, también libera los objetos de tipo `LinkedList` y `ArrayList`.
@@ -32,7 +32,7 @@ int main(void)
 ``` 
 
 #### newObject
- - **Nota**: El identificador `newObject` es una macro, por lo tanto, cada vez que uses la macro, en realidad estarás invocando a la función [__newObject__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L20).
+ - **Nota**: El identificador `newObject` es una macro, por lo tanto, cada vez que la uses, en realidad estarás invocando a la función [__newObject__](https://github.com/MrDave1999/LibraryList/blob/master/src/MemoryManagement.c#L20).
 
  - **Descripción:** Crea un objeto dinámico de cualquier tipo.
 
