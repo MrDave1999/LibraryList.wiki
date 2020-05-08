@@ -1,0 +1,534 @@
+# <a name="indice"></a> Índice
+- [new](#new)
+- [add](#add)
+- [get](#get)
+- [set](#set)
+- [oremove](#oremove)
+- [removeAll](#removeAll)
+- [iremove](#iremove)
+- [clear](#clear)
+- [find](#find)
+- [size](#size)
+- [isEmpty](#isEmpty)
+- [bsort](#bsort)
+- [min](#min)
+- [max](#max)
+- [delete](#delete)
+- [freeALL](#freeALL)
+- [bSearch](#bSearch)
+- [setCapacity](#setCapacity)
+- [push](#push)
+- [pop](#pop)
+- [getTop](#getTop)
+- [enqueue](#enqueue)
+- [dequeue](#dequeue)
+- [getFront](#getFront)
+
+# <a name="new"></a> 1. new
+ - **Descripción:** Existen diferentes formas para crear una lista vacía:
+   - `newLinkedList()`: Crea una lista enlazada vacía.
+   - `newArrayList()`: Crea un vector de objetos vacío.
+   - `newQueue()`: Crea una cola vacía.
+   - `newStack()`: Crea una pila vacía.
+ - **Parámetros:** Vacío.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retornará una dirección de memoria válida para el programa.
+ - **Ejemplo de uso:**
+```C
+#include <lst/List.h>
+
+int main(void)
+{
+	LinkedList* ptr_lk = newLinkedList();
+        ArrayList* ptr_al = newArrayList();
+        Stack* ptr_st = newStack();
+        Queue* ptr_qe = newQueue();
+
+        /* Libera todos los recursos que se haya reservado con new */
+        freeALL();
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="add"></a> 2. add
+ - **Descripción:** Añade al final de la lista un objeto.
+ - **Parámetros:** `(expr, obj)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
+ - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 23);
+        add(ptr_al, 25);
+        
+        foreach(int, num_int, ptr_al)
+          printf("%d\n", *num_int);
+
+        LinkedList* ptr_lk = newLinkedList();
+        add(ptr_lk, 100.23);
+        add(ptr_lk, 123.21);
+  
+        foreach(double, num_d, ptr_lk)
+          printf("%f\n", *num_d);
+	freeALL();
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="get"></a> 3. get
+ - **Descripción:** Obtiene un elemento de la lista.
+ - **Parámetros:** `(expr, index)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `index`: Recibe la posición del elemento.
+ - **Valor de retorno:** Retorna `NULL` si el índice que se pasó no está en el rango de 0 a N-1 (donde `N` es la cantidad actual de elementos de la lista), de lo contrario, retorna la dirección base del objeto.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 23);
+        add(ptr_al, 25);
+        printf("Elemento 2: %d\n", (int*)get(ptr_al, 1));
+
+        LinkedList* ptr_lk = newLinkedList();
+        add(ptr_lk, 100.23);
+        add(ptr_lk, 123.21);
+        
+        double* value = get(ptr_lk, -12);
+        if(value != NULL)
+          printf("Indice invalido!\n");
+	freeALL();
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="set"></a> 4. set
+ - **Descripción:** Asigna un nuevo elemento a X posición de la lista.
+ - **Parámetros:** `(expr, index, newObject)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `index`: Recibe la posición del elemento.
+   - `newObject`: Recibe un nuevo objeto.
+ - **Valor de retorno:** Retorna `NULL` si el índice que se pasó no está en el rango de 0 a N-1 (donde `N` es la cantidad actual de elementos de la lista) o también devolvería `NULL` si el parámetro `newObject` recibe `NULL`. De lo contrario, la función retorna la dirección base del objeto que estaba antes en la lista.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 23);
+        add(ptr_al, 25);
+        int* valorAnterior = set(ptr_al, 1, 30);
+        printf("Elemento Anterior: %d\n", *valorAnterior);
+        /* Liberamos el objeto */
+        free(valorAnterior);
+        printf("Nuevo elemento: %d\n, (int*)get(ptr_al, 1));
+
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="oremove"></a> 5. oremove
+ - **Descripción:** Elimina un elemento de la lista a través de una clave.
+ - **Parámetros:** `(expr, key, equals)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `key`: Recibe el elemento que se quiere eliminar.
+   - `equals`: Recibe la dirección de una función que compara dos elementos.
+
+     El prototipo de esta función debe ser: `boolean equals(const void* p1, const void* pKey);`
+     - Valor de retorno:
+       - Si la función retorna `true`, es porque el elemento que apunta `p1` es igual al elemento que apunte `pKey`.
+       - Si la función retorna `false`, es porque el elemento que apunta `p1` no es igual al elemento que apunte `pKey`.
+ - **Valor de retorno:** Retorna `1` si no pudo eliminar el elemento, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+boolean intEquals(const void* p1, const void* pKey)
+{
+    return *(int*)p1 == *(int*)pKey;
+}
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 23);
+        add(ptr_al, 25);
+        add(ptr_al, 232);
+
+        printf("Delete: %d\n", oremove(ptr_al, 232, intEquals));
+        printf("Delete: %d\n", oremove(ptr_al, -121, intEquals));
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="removeAll"></a> 6. removeAll
+ - **Descripción:** Elimina más de un elemento de la lista.
+ - **Parámetros:** `(expr, key, equals)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `key`: Recibe el elemento que se quiere eliminar.
+   - `equals`: Recibe la dirección de una función que compara dos elementos.
+
+     El prototipo de esta función debe ser: `boolean equals(const void* p1, const void* pKey);`
+     - Valor de retorno:
+       - Si la función retorna `true`, es porque el elemento que apunta `p1` es igual al elemento que apunte `pKey`.
+       - Si la función retorna `false`, es porque el elemento que apunta `p1` no es igual al elemento que apunte `pKey`.
+ - **Valor de retorno:** Retorna `1` si no pudo eliminar el elemento, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+boolean intEquals(const void* p1, const void* pKey)
+{
+    return *(int*)p1 == *(int*)pKey;
+}
+
+boolean intEquals_2(const void* p1, const void* pKey)
+{
+    return *(int*)p1 < *(int*)pKey;
+}
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 23);
+        add(ptr_al, 23);
+        add(ptr_al, 12);
+        add(ptr_al, 23);
+        add(ptr_al, 232);
+
+        /* Cada vez que aparezca el número 23 en la lista, será eliminado */
+        printf("Delete: %d\n", removeAll(ptr_al, 23, intEquals));
+
+        LinkedList* ptr_lk = newLinkedList();
+        add(ptr_lk , 2);
+        add(ptr_lk , 2);
+        add(ptr_lk , 2322);
+        add(ptr_lk , 223);
+        add(ptr_lk , 12);
+        /* Todos los elementos que sean menores que 23 serán eliminados */
+        printf("Delete: %d\n", removeAll(ptr_lk , 23, intEquals));
+
+	freeALL();
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="iremove"></a> 7. iremove
+ - **Descripción:** Elimina un elemento de la lista a partir de un índice.
+ - **Parámetros:** `(expr, index)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `index`: Recibe el índice del elemento que se quiere eliminar y empieza de `0` a `N-1`.
+ - **Valor de retorno:** Retorna `1` si el índice esta fuera de rango, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 23);
+        add(ptr_al, 25);
+        add(ptr_al, 232);
+
+        printf("Delete: %d\n", iremove(ptr_al, 1));
+        printf("Delete: %d\n", iremove(ptr_al, 3));
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="clear"></a> 8. clear
+ - **Descripción:** Elimina todos los elementos de una lista.
+ - **Parámetros:** `(expr)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+ - **Valor de retorno:** Vacío.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 23);
+        add(ptr_al, 25);
+        add(ptr_al, 232);
+        /* Todos los elementos serán eliminados, por lo tanto, la lista queda vacía*/
+        clear(ptr_al);
+        printf("Size: %d\n", size(ptr_al));
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="find"></a> 9. find
+ - **Descripción:** Busca un elemento de la lista a partir de una clave.
+ - **Parámetros:** `(expr, key, equals)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `key`: Recibe el elemento que se quiere eliminar.
+   - `equals`: Recibe la dirección de una función que compara dos elementos.
+
+     El prototipo de esta función debe ser: `boolean equals(const void* p1, const void* pKey);`
+     - Valor de retorno:
+       - Si la función retorna `true`, es porque el elemento que apunta `p1` es igual al elemento que apunte `pKey`.
+       - Si la función retorna `false`, es porque el elemento que apunta `p1` no es igual al elemento que apunte `pKey`.
+ - **Valor de retorno:** Retorna `NULL` si no pudo encontrar el elemento, de lo contrario, devuelve devuelve la dirección base del objeto hallado.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+boolean intEquals(const void* p1, const void* pKey)
+{
+    return *(int*)p1 == *(int*)pKey;
+}
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 23);
+        add(ptr_al, 25);
+        add(ptr_al, 232);
+
+        printf("Elemento: %d\n", (int*)find(ptr_al, 25, intEquals));
+        if(find(ptr_al, 222222, intEquals) == NULL)
+           printf("El numero 222222 no se encuentra en la lista!\n");
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="size"></a> 10. size
+ - **Descripción:** Obtiene la cantidad de elementos de una lista.
+ - **Parámetros:** `(expr)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+ - **Valor de retorno:** Retorna el tamaño actual de la lista.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, "Pepito");
+        add(ptr_al, "Jose");
+        printf("Size: %d\n", size(ptr_al));
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="isEmpty"></a> 11. isEmpty
+ - **Descripción:** Verifica si la lista está vacía.
+ - **Parámetros:** `(expr)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+ - **Valor de retorno:** Retorna `1` si la lista está vacía, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        printf("Size: %d\n", isEmpty(ptr_al));
+        add(ptr_al, 23);
+        printf("Size: %d\n", isEmpty(ptr_al));
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="bsort"></a> 12. bsort
+ - **Descripción:** Ordena los elementos de una lista con el algoritmo de burbuja.
+ - **Parámetros:** `(expr, compare)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `compare`: Recibe la dirección de una función que compara dos elementos.
+
+     El prototipo de esta función debe ser: `int compare(const void* p1, const void* p2);`
+     - Valor de retorno:
+       - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
+`p2`.
+       - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que `p2`.
+ - **Valor de retorno:** Vacío.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int intCompare_asc(const void* p1, const void* p2)
+{ /* Hace que la función bsort ordene de forma ascendente */
+    return *(int*)p1 - *(int*)p2;
+}
+
+int intCompare_desc(const void* p1, const void* p2)
+{ /* Hace que la función bsort ordene de forma descendente */
+    return *(int*)p2 - *(int*)p1;
+}
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 233);
+        add(ptr_al, 25);
+        add(ptr_al, 111);
+        add(ptr_al, -23);
+        bsort(ptr_al, intCompare_asc);
+        /* Imprimir lista de forma ascendente */
+        foreach(int, num, ptr_al)
+          printf("%d\n", *num);
+
+        bsort(ptr_al, intCompare_desc);
+        /* Imprimir lista de forma descendente */
+        foreach(int, num, ptr_al)
+          printf("%d\n", *num);
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="min"></a> 13. min
+ - **Descripción:** Obtiene el elemento menor de la lista.
+ - **Parámetros:** `(expr, compare)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `compare`: Recibe la dirección de una función que compara dos elementos.
+
+     El prototipo de esta función debe ser: `int compare(const void* p1, const void* p2);`
+     - Valor de retorno:
+       - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
+`p2`.
+       - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que `p2`.
+ - **Valor de retorno:** Retorna `NULL` si la lista está vacía, de lo contrario, retorna el elemento menor.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int intCompare(const void* p1, const void* p2)
+{ 
+    return *(int*)p1 - *(int*)p2;
+}
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 233);
+        add(ptr_al, 25);
+        add(ptr_al, 111);
+        add(ptr_al, -23);
+        printf("Elemento menor: %d\n", min(ptr_al, intCompare));
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="max"></a> 14. max
+ - **Descripción:** Obtiene el elemento mayor de la lista.
+ - **Parámetros:** `(expr, compare)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `compare`: Recibe la dirección de una función que compara dos elementos.
+
+     El prototipo de esta función debe ser: `int compare(const void* p1, const void* p2);`
+     - Valor de retorno:
+       - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
+`p2`.
+       - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que `p2`.
+ - **Valor de retorno:** Retorna `NULL` si la lista está vacía, de lo contrario, retorna el elemento mayor.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int intCompare(const void* p1, const void* p2)
+{ 
+    return *(int*)p1 - *(int*)p2;
+}
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 233);
+        add(ptr_al, 25);
+        add(ptr_al, 111);
+        add(ptr_al, -23);
+        printf("Elemento mayor: %d\n", max(ptr_al, intCompare));
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="delete"></a> 15. delete
+ - **Descripción:** Libera un objeto de tipo `List` con sus respectivos elementos.
+ - **Parámetros:** `(expr)`
+   - `expr`: Recibe un argumento de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
+ - **Valor de retorno:** Vacío.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, 23);
+        /* Libera el objeto al que apuntaba "ptr_a" y también los elementos de la lista */
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="freeALL"></a> 16. freeALL
+ - **Descripción:** Libera todos los recursos.
+ - **Parámetros:** Vacío.
+ - **Valor de retorno:** Vacío.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        LinkedList* ptr_lk = newLinkedList();
+        add(ptr_al, 23);
+        add(ptr_lk, 233);
+        /* Libera toda la memoria que se haya reservado anteriormente */
+        freeALL();
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
