@@ -27,7 +27,7 @@
 
 # <a name="foreach"></a> foreach
 
-- **Sintaxis:** `foreach(typeData, name, nameList`
+- **Sintaxis:** `foreach(typeData, name, nameList)`
     - Parámetros:
       - `typeData`: Tipo de dato de la variable.
       - `name`: Nombre de la variable (la macro `foreach` la declara como un puntero).
