@@ -105,7 +105,7 @@ int main(void)
         add(ptr_lk, 123.21);
         
         double* value = get(ptr_lk, -12);
-        if(value != NULL)
+        if(value == NULL)
           printf("Indice invalido!\n");
 	freeALL();
 	return 0;
@@ -132,7 +132,7 @@ int main(void)
         add(ptr_al, 25);
         int* valorAnterior = set(ptr_al, 1, 30);
         printf("Elemento Anterior: %d\n", *valorAnterior);
-        /* Liberamos el objeto */
+        /* Liberamos el objeto, de lo contrario, habrá fuga de memoria */
         free(valorAnterior);
         printf("Nuevo elemento: %d\n, (int*)get(ptr_al, 1));
 
@@ -225,7 +225,7 @@ int main(void)
         add(ptr_lk , 223);
         add(ptr_lk , 12);
         /* Todos los elementos que sean menores que 23 serán eliminados */
-        printf("Delete: %d\n", removeAll(ptr_lk , 23, intEquals));
+        printf("Delete: %d\n", removeAll(ptr_lk , 23, intEquals_2));
 
 	freeALL();
 	return 0;
@@ -262,7 +262,7 @@ int main(void)
 # <a name="clear"></a> 8. clear
  - **Descripción:** Elimina todos los elementos de una lista.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `expr`: Recibe un argumento de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
  - **Valor de retorno:** Vacío.
  - **Ejemplo de uso:**
 ```C
@@ -295,7 +295,7 @@ int main(void)
      - Valor de retorno:
        - Si la función retorna `true`, es porque el elemento que apunta `p1` es igual al elemento que apunte `pKey`.
        - Si la función retorna `false`, es porque el elemento que apunta `p1` no es igual al elemento que apunte `pKey`.
- - **Valor de retorno:** Retorna `NULL` si no pudo encontrar el elemento, de lo contrario, devuelve devuelve la dirección base del objeto hallado.
+ - **Valor de retorno:** Retorna `NULL` si no pudo encontrar el elemento, de lo contrario, devuelve la dirección base del objeto hallado.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -325,7 +325,7 @@ int main(void)
 # <a name="size"></a> 10. size
  - **Descripción:** Obtiene la cantidad de elementos de una lista.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `expr`: Recibe un argumento de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
  - **Valor de retorno:** Retorna el tamaño actual de la lista.
  - **Ejemplo de uso:**
 ```C
@@ -347,7 +347,7 @@ int main(void)
 # <a name="isEmpty"></a> 11. isEmpty
  - **Descripción:** Verifica si la lista está vacía.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `expr`: - `expr`: Recibe un argumento de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
  - **Valor de retorno:** Retorna `1` si la lista está vacía, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
@@ -446,7 +446,7 @@ int main(void)
         add(ptr_al, 25);
         add(ptr_al, 111);
         add(ptr_al, -23);
-        printf("Elemento menor: %d\n", min(ptr_al, intCompare));
+        printf("Elemento menor: %d\n", (int*)min(ptr_al, intCompare));
 	delete(ptr_al);
 	return 0;
 }
@@ -483,7 +483,7 @@ int main(void)
         add(ptr_al, 25);
         add(ptr_al, 111);
         add(ptr_al, -23);
-        printf("Elemento mayor: %d\n", max(ptr_al, intCompare));
+        printf("Elemento mayor: %d\n", (int*)max(ptr_al, intCompare));
 	delete(ptr_al);
 	return 0;
 }
