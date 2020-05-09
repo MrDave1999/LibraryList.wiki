@@ -545,7 +545,7 @@ int main(void)
  - **Parámetros:** `(expr, key, compare)`
    - `expr`: Recibe un argumento de tipo `ArrayList`.
    - `key`: Recibe el elemento que se quiere buscar. Debe recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
-     **Ejemplo del error:** `oremove(al, 23, equals); //Error: 23 es un literal.`
+     **Ejemplo del error:** `bSearch(al, 23, equals); //Error: 23 es un literal.`
    - `compare`: Recibe la dirección de una función que compara dos elementos.
 
      El prototipo de esta función debe ser: `int compare(const void* p1, const void* p2);`
@@ -623,7 +623,7 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-#<a name="push"></a> push
+# <a name="push"></a> push
  - **Descripción:** Añade al final de la pila un elemento.
  - **Parámetros:** `(expr, obj)`
    - `expr`: Recibe un argumento de tipo `Stack`.
@@ -652,11 +652,11 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-#<a name="pop"></a> pop
+# <a name="pop"></a> pop
  - **Descripción:** Elimina el último elemento de la pila.
  - **Parámetros:** `(expr)`
    - `expr`: Recibe un argumento de tipo `Stack`.
- - **Valor de retorno:** Retorna `NULL` si la lista está vacía, de lo contrario, devuelve el objeto eliminado (se requiere que se liberado con la función `free`).
+ - **Valor de retorno:** Retorna `NULL` si la lista está vacía, de lo contrario, devuelve el objeto eliminado (se requiere que sea liberado con la función `free`).
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -683,7 +683,7 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-#<a name="getTop"></a> getTop
+# <a name="getTop"></a> getTop
  - **Descripción:** Obtiene el último elemento de la pila.
  - **Parámetros:** `(expr)`
    - `expr`: Recibe un argumento de tipo `Stack`.
@@ -700,6 +700,90 @@ int main(void)
         push(elements , 25);
         push(elements , 23);
         printf("Top element: %d\n", (int*)getTop(elements));
+	delete(elements);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="enqueue"></a> enqueue
+ - **Descripción:** Añade al final de la cola un elemento.
+ - **Parámetros:** `(expr, obj)`
+   - `expr`: Recibe un argumento de tipo `Queue`.
+   - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
+ - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	Queue* elements = newQueue();
+        enqueue(elements , 23);
+        enqueue(elements , 25);
+        enqueue(elements , 23);
+        enqueue(elements , 12);
+        enqueue(elements , 444);
+        enqueue(elements , 215);
+        /* Imprimir elementos de la cola */ 
+        foreach(int, element, elements)
+          printf("%d\n", *element);
+	delete(elements);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="dequeue"></a> dequeue
+ - **Descripción:** Elimina el primer elemento de la cola.
+ - **Parámetros:** `(expr)`
+   - `expr`: Recibe un argumento de tipo `Queue`.
+ - **Valor de retorno:** Retorna `NULL` si la lista está vacía, de lo contrario, devuelve el objeto eliminado (se requiere que sea liberado con la función `free`).
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	Queue* elements = newQueue();
+        int* element;
+        enqueue(elements , 23);
+        enqueue(elements , 25);
+        enqueue(elements , 23);
+        enqueue(elements , 12);
+        enqueue(elements , 444);
+        enqueue(elements , 215);
+        for(int i = 0; i != 4; ++i)
+        {
+             element = dequeue(elements);
+             printf("Elemento eliminado: %d\n", *element);
+             free(element);
+        }
+	delete(elements);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="getFront"></a> getFront
+ - **Descripción:** Obtiene el primer elemento de la cola.
+ - **Parámetros:** `(expr)`
+   - `expr`: Recibe un argumento de tipo `Queue`.
+ - **Valor de retorno:** Retorna el primer elemento de la cola.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	Queue* elements = newQueue();
+        enqueue(elements , 23);
+        enqueue(elements , 25);
+        enqueue(elements , 23);
+        printf("Front element: %d\n", (int*)getFront(elements));
 	delete(elements);
 	return 0;
 }
