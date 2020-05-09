@@ -1,4 +1,5 @@
 # <a name="indice"></a> Índice
+- [foreach](#foreach)
 - [new](#new)
 - [add](#add)
 - [get](#get)
@@ -23,6 +24,59 @@
 - [enqueue](#enqueue)
 - [dequeue](#dequeue)
 - [getFront](#getFront)
+
+# <a name="foreach"></a> foreach
+
+- **Sintaxis:** `foreach(typeData, name, nameList`
+    - Parámetros:
+      - `typeData`: Tipo de dato de la variable.
+      - `name`: Nombre de la variable (la macro `foreach` la declara como un puntero).
+      - `nameList`: El nombre de la lista donde están los elementos.
+- **Ejemplo:**
+```C
+#include <stdlib.h> /* malloc */
+#include <lst/List.h>
+
+typedef struct 
+{
+	int edad;
+	const char* nombre;
+}Persona;
+
+Persona* crearPersona(int edad, const char* nombre)
+{
+	Persona* per = malloc(sizeof(Persona));
+	if(per != NULL)
+	{
+		per->edad = edad;
+		per->nombre = nombre;
+	}
+	return per;
+}
+
+int main(void)
+{
+     ArrayList* listPersonas = newArrayList();
+     add(listPersonas, crearPersona(20, "Roberto Placencio"));
+     add(listPersonas, crearPersona(20, "David Roman"));
+     add(listPersonas, crearPersona(18, "Johan Sanchez"));
+	
+     /* 
+        - Persona: Es el tipo de dato.
+	- per: Es el nombre del puntero de tipo Persona.
+	- listPersonas: Nombre de la lista donde está la información de cada persona.
+     */
+     foreach(Persona, per, listPersonas)
+     {
+	 printf("Nombre: %s\n", per->name);
+	 printf("Edad: %d\n\n", per->edad);
+     }
+	
+     delete(listPersonas);
+     return 0;
+}
+```
+ - [Volver al índice](#indice)
 
 # <a name="new"></a> new
  - **Descripción:** Existen diferentes formas para crear una lista vacía:
@@ -530,11 +584,22 @@ int main(void)
 
 int main(void)
 {
+        /* Creamos un ArrayList vacío */
 	ArrayList* ptr_al = newArrayList();
+        /* Creamos un LinkedList vacío */
         LinkedList* ptr_lk = newLinkedList();
+        /* Añadimos elementos al ArrayList */
         add(ptr_al, 23);
-        add(ptr_lk, 233);
-        /* Libera toda la memoria que se haya reservado anteriormente */
+        add(ptr_al, 232);
+        add(ptr_al, 2222);
+        /* Añadimos elementos al LinkedList */
+        add(ptr_lk, "A");
+        add(ptr_lk, "b");
+        add(ptr_lk, "C");
+        /* 
+           La función freeALL libera los objetos al que apunte "ptr_al" y "ptr_lk" y también
+           libera la memoria que ocupe los elementos de la lista.
+        */
         freeALL();
 	return 0;
 }
