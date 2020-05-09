@@ -123,6 +123,7 @@ int main(void)
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
+#include <stdlib.h> /* free */
 #include <lst/List.h>
 
 int main(void)
@@ -660,6 +661,7 @@ int main(void)
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
+#include <stdlib.h> /* free */
 #include <lst/List.h>
 
 int main(void)
@@ -743,6 +745,7 @@ int main(void)
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
+#include <stdlib.h> /* free */
 #include <lst/List.h>
 
 int main(void)
