@@ -349,7 +349,7 @@ int main(void)
  - **Parámetros:** `(expr, key, equals)`
    - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
    - `key`: Recibe el elemento que se quiere buscar. Debe recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
-     **Ejemplo del error:** `removeAll(al, 23, equals); //Error: 23 es un literal.`
+     **Ejemplo del error:** `find(al, 23, equals); //Error: 23 es un literal.`
    - `equals`: Recibe la dirección de una función que compara dos elementos.
 
      El prototipo de esta función debe ser: `boolean equals(const void* p1, const void* pKey);`
@@ -419,9 +419,9 @@ int main(void)
 int main(void)
 {
 	ArrayList* ptr_al = newArrayList();
-        printf("Size: %d\n", isEmpty(ptr_al));
+        printf("isEmpty: %d\n", isEmpty(ptr_al));
         add(ptr_al, 23);
-        printf("Size: %d\n", isEmpty(ptr_al));
+        printf("isEmpty: %d\n", isEmpty(ptr_al));
 	delete(ptr_al);
 	return 0;
 }
@@ -439,7 +439,8 @@ int main(void)
        - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
 `p2`.
        - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
-       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que apunte
+`p2`.
  - **Valor de retorno:** Vacío.
  - **Ejemplo de uso:**
 ```C
@@ -489,7 +490,7 @@ int main(void)
        - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
 `p2`.
        - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
-       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que apunte  `p2`.
  - **Valor de retorno:** Retorna `NULL` si la lista está vacía, de lo contrario, retorna el elemento menor.
  - **Ejemplo de uso:**
 ```C
@@ -526,7 +527,7 @@ int main(void)
        - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
 `p2`.
        - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
-       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que apunte  `p2`.
  - **Valor de retorno:** Retorna `NULL` si la lista está vacía, de lo contrario, retorna el elemento mayor.
  - **Ejemplo de uso:**
 ```C
@@ -566,7 +567,7 @@ int main(void)
 {
 	ArrayList* ptr_al = newArrayList();
         add(ptr_al, 23);
-        /* Libera el objeto al que apuntaba "ptr_a" y también los elementos de la lista */
+        /* Libera el objeto al que apuntaba "ptr_al" y también los elementos de la lista */
 	delete(ptr_al);
 	return 0;
 }
@@ -574,7 +575,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="freeALL"></a> freeALL
- - **Descripción:** Libera todos los recursos.
+ - **Descripción:** Libera todos los recursos que ocupe `LibraryList`.
  - **Parámetros:** Vacío.
  - **Valor de retorno:** Vacío.
  - **Ejemplo de uso:**
@@ -619,7 +620,7 @@ int main(void)
        - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
 `p2`.
        - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
-       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que apunte  `p2`.
  - **Valor de retorno:** Retorna `NULL` si el elemento no se encuentra en la lista, de lo contrario, retorna el elemento hallado.
  - **Ejemplo de uso:**
 ```C
