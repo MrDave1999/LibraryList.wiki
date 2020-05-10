@@ -173,7 +173,7 @@ int main(void)
    - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
    - `index`: Recibe la posición del elemento.
    - `newObject`: Recibe un nuevo objeto en la cual será el reemplazo del anterior.
- - **Valor de retorno:** Retorna `NULL` si el índice que se pasó no está en el rango de 0 a N-1 (donde `N` es la cantidad actual de elementos de la lista) o también devolvería `NULL` si el parámetro `newObject` recibe `NULL`. De lo contrario, la función retorna la dirección base del objeto que estaba antes en la lista.
+ - **Valor de retorno:** Retorna `NULL` si el índice que se pasó no está en el rango de 0 a N-1 (donde `N` es la cantidad actual de elementos de la lista) o también devolvería `NULL` si no se pudo reservar memoria para el nuevo objeto. De lo contrario, la función retorna la dirección base del objeto que estaba antes en la lista.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -182,17 +182,35 @@ int main(void)
 
 int main(void)
 {
-	ArrayList* ptr_al = newArrayList();
-        add(ptr_al, 23);
-        add(ptr_al, 25);
-        int* valorAnterior = set(ptr_al, 1, 30);
-        printf("Elemento Anterior: %d\n", *valorAnterior);
-        /* Liberamos el objeto, de lo contrario, habrá fuga de memoria */
-        free(valorAnterior);
-        printf("Nuevo elemento: %d\n, (int*)get(ptr_al, 1));
-
-	delete(ptr_al);
-	return 0;
+       int pos;
+       int* elementPrev;
+       /* Creamos la lista vacía */
+       ArrayList* ptr_al = newArrayList();
+       /* Añadimos elementos */
+       add(ptr_al, 23);
+       add(ptr_al, 25);
+       /* Pedimos la posición donde está el elemento */
+       printf("Ingrese una posicion [0-%d]:\n", size(ptr_al) - 1);
+       scanf("%d", &pos);
+	
+       /* Validamos si la posición no está afuera de rango */
+       if(pos >= 0 && pos < size(ptr_al))
+       {
+	     /* Recuperamos el elemento anterior */
+	     elementPrev = set(ptr_al, 1, 30);
+	     if(elementPrev != NULL)
+	     {
+		  printf("Elemento Anterior: %d\n", *elementPrev);
+		  /* Liberamos el objeto, de lo contrario, habrá fuga de memoria */
+		  free(elementPrev);
+		  printf("Nuevo elemento: %d\n, (int*)get(ptr_al, 1));
+	     }
+	     else
+		printf("Error: Hubo una falla al momento de asignar el nuevo elemento");
+       }
+       else
+	   printf("Error: La posicion debe estar en el rango de 0 a %d\n", size(ptr_al) - 1);
+      return 0;
 }
 ```
  - [Volver al índice](#indice)
