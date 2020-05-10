@@ -197,13 +197,13 @@ int main(void)
        if(pos >= 0 && pos < size(ptr_al))
        {
 	     /* Recuperamos el elemento anterior */
-	     elementPrev = set(ptr_al, 1, 30);
+	     elementPrev = set(ptr_al, pos, 30);
 	     if(elementPrev != NULL)
 	     {
 		  printf("Elemento Anterior: %d\n", *elementPrev);
 		  /* Liberamos el objeto, de lo contrario, habrá fuga de memoria */
 		  free(elementPrev);
-		  printf("Nuevo elemento: %d\n, (int*)get(ptr_al, 1));
+		  printf("Nuevo elemento: %d\n, (int*)get(ptr_al, pos));
 	     }
 	     else
 		printf("Error: Hubo una falla al momento de asignar el nuevo elemento");
