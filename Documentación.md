@@ -193,7 +193,7 @@ int main(void)
       printf("Ingrese una posicion [0-%d]:\n", size(ptr_al) - 1);
       scanf("%d", &pos);
 	
-      /* Validamos si la posición no está afuera de rango */
+      /* Validamos si la posición está afuera de rango */
       if(pos < 0 || pos >= size(ptr_al))
       {
            printf("Error: La posicion debe estar en el rango de 0 a %d\n", size(ptr_al) - 1);
@@ -201,6 +201,7 @@ int main(void)
       }
       /* Recuperamos el elemento anterior */
       elementPrev = set(ptr_al, pos, 30);
+      /* Si hubo una falla en asignar el nuevo objeto (es decir, el número 30) */
       if(elementPrev == NULL)
       {
            printf("Error: Hubo una falla al momento de asignar el nuevo elemento");
