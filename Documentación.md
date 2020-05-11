@@ -182,34 +182,34 @@ int main(void)
 
 int main(void)
 {
-       int pos;
-       int* elementPrev;
-       /* Creamos la lista vacía */
-       ArrayList* ptr_al = newArrayList();
-       /* Añadimos elementos */
-       add(ptr_al, 23);
-       add(ptr_al, 25);
-       /* Pedimos la posición donde está el elemento */
-       printf("Ingrese una posicion [0-%d]:\n", size(ptr_al) - 1);
-       scanf("%d", &pos);
+      int pos;
+      int* elementPrev;
+      /* Creamos la lista vacía */
+      ArrayList* ptr_al = newArrayList();
+      /* Añadimos elementos */
+      add(ptr_al, 23);
+      add(ptr_al, 25);
+      /* Pedimos la posición donde está el elemento */
+      printf("Ingrese una posicion [0-%d]:\n", size(ptr_al) - 1);
+      scanf("%d", &pos);
 	
-       /* Validamos si la posición no está afuera de rango */
-       if(pos >= 0 && pos < size(ptr_al))
-       {
-	     /* Recuperamos el elemento anterior */
-	     elementPrev = set(ptr_al, pos, 30);
-	     if(elementPrev != NULL)
-	     {
-		  printf("Elemento Anterior: %d\n", *elementPrev);
-		  /* Liberamos el objeto, de lo contrario, habrá fuga de memoria */
-		  free(elementPrev);
-		  printf("Nuevo elemento: %d\n, (int*)get(ptr_al, pos));
-	     }
-	     else
-		printf("Error: Hubo una falla al momento de asignar el nuevo elemento");
-       }
-       else
-	   printf("Error: La posicion debe estar en el rango de 0 a %d\n", size(ptr_al) - 1);
+      /* Validamos si la posición no está afuera de rango */
+      if(pos < 0 || pos >= size(ptr_al))
+      {
+           printf("Error: La posicion debe estar en el rango de 0 a %d\n", size(ptr_al) - 1);
+           return 1;
+      }
+      /* Recuperamos el elemento anterior */
+      elementPrev = set(ptr_al, pos, 30);
+      if(elementPrev == NULL)
+      {
+           printf("Error: Hubo una falla al momento de asignar el nuevo elemento");
+           return 1;
+      }
+      printf("Elemento Anterior: %d\n", *elementPrev);
+      /* Liberamos el objeto, de lo contrario, habrá fuga de memoria */
+      free(elementPrev);
+      printf("Nuevo elemento: %d\n, (int*)get(ptr_al, pos));  
       return 0;
 }
 ```
