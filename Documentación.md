@@ -1,4 +1,5 @@
 # <a name="indice"></a> Índice
+- [registers](#registers)
 - [foreach](#foreach)
 - [new](#new)
 - [add](#add)
@@ -24,6 +25,41 @@
 - [enqueue](#enqueue)
 - [dequeue](#dequeue)
 - [getFront](#getFront)
+
+# <a name="registers"></a> registers
+
+- **Declaración:** `extern LinkedList registers[MAX_LISTS];`
+- **Descripción:** El identificador `registers` es una variable externa en la cual da acceso a un **array de estructuras** y esto permite saber cuantas estructuras de datos hemos creado en nuestro programa.
+- **Ejemplo de uso:**
+```c
+#include <lst/List.h>
+
+int main(void)
+{
+	/* Creamos 30 estructuras de datos */
+	for(int i = 0; i != 10; ++i)
+	{
+		newLinkedList();
+		newStack();
+		newArrayList();
+	}
+	
+	/* Imprimimos la cantidad de estructuras de datos */
+	printf("El programa tiene %d LinkedList\n", registers[LINKEDLIST].count);
+	printf("El programa tiene %d ArrayList\n", registers[ARRAYLIST].count);
+	printf("El programa tiene %d Stack\n", registers[STACK].count);
+	
+	/* Liberamos todas las estructuras de datos */
+	freeALL();
+	return 0;
+}
+```
+**Resultado por pantalla:**
+```c
+El programa tiene 10 LinkedList
+El programa tiene 10 ArrayList
+El programa tiene 10 Stack
+```
 
 # <a name="foreach"></a> foreach
 
