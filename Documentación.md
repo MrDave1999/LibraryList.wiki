@@ -32,6 +32,7 @@
 - **Descripción:** El identificador `registers` es una variable externa en la cual da acceso a un **array de estructuras** y esto permite saber cuantas estructuras de datos hemos creado en nuestro programa.
 - **Ejemplo de uso:**
 ```c
+#include <stdio.h>
 #include <lst/List.h>
 
 int main(void)
