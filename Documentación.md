@@ -189,7 +189,7 @@ int main(void)
 	ArrayList* ptr_al = newArrayList();
         add(ptr_al, 23);
         add(ptr_al, 25);
-        printf("Elemento 2: %d\n", (int*)get(ptr_al, 1));
+        printf("Elemento 2: %d\n", *(int*)get(ptr_al, 1));
 
         LinkedList* ptr_lk = newLinkedList();
         add(ptr_lk, 100.23);
@@ -247,7 +247,7 @@ int main(void)
       printf("Elemento Anterior: %d\n", *elementPrev);
       /* Liberamos el objeto, de lo contrario, habrá fuga de memoria */
       free(elementPrev);
-      printf("Nuevo elemento: %d\n, (int*)get(ptr_al, pos));  
+      printf("Nuevo elemento: %d\n, *(int*)get(ptr_al, pos));  
       return 0;
 }
 ```
@@ -565,7 +565,7 @@ int main(void)
         add(ptr_al, 25);
         add(ptr_al, 111);
         add(ptr_al, -23);
-        printf("Elemento menor: %d\n", (int*)min(ptr_al, intCompare));
+        printf("Elemento menor: %d\n", *(int*)min(ptr_al, intCompare));
 	delete(ptr_al);
 	return 0;
 }
@@ -602,7 +602,7 @@ int main(void)
         add(ptr_al, 25);
         add(ptr_al, 111);
         add(ptr_al, -23);
-        printf("Elemento mayor: %d\n", (int*)max(ptr_al, intCompare));
+        printf("Elemento mayor: %d\n", *(int*)max(ptr_al, intCompare));
 	delete(ptr_al);
 	return 0;
 }
@@ -823,7 +823,7 @@ int main(void)
         push(elements , 23);
         push(elements , 25);
         push(elements , 23);
-        printf("Top element: %d\n", (int*)getTop(elements));
+        printf("Top element: %d\n", *(int*)getTop(elements));
 	delete(elements);
 	return 0;
 }
@@ -908,7 +908,7 @@ int main(void)
         enqueue(elements , 23);
         enqueue(elements , 25);
         enqueue(elements , 23);
-        printf("Front element: %d\n", (int*)getFront(elements));
+        printf("Front element: %d\n", *(int*)getFront(elements));
 	delete(elements);
 	return 0;
 }
