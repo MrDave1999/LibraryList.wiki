@@ -838,7 +838,7 @@ int main(void)
 `p2`.
        - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
        - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que apunte  `p2`.
- - **Valor de retorno:** Retorna `-1` si el elemento no se encuentra en la lista, de lo contrario, retorna la posición donde esté el elemento.
+ - **Valor de retorno:** Retorna `-1` si el elemento no se encuentra en la lista, de lo contrario, retorna la posición del elemento.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
