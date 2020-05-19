@@ -2,7 +2,9 @@
 - [registers](#registers)
 - [foreach](#foreach)
 - [new](#new)
+- [isRange](#isRange)
 - [add](#add)
+- [add_i](#add_i)
 - [get](#get)
 - [set](#set)
 - [oremove](#oremove)
@@ -18,6 +20,7 @@
 - [delete](#delete)
 - [freeALL](#freeALL)
 - [bSearch](#bSearch)
+- [bSearch_i](#bSearch_i)
 - [setCapacity](#setCapacity)
 - [push](#push)
 - [pop](#pop)
@@ -141,8 +144,41 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
+# <a name="isRange"></a> isRange
+ - **Descripción:** Verifica si la posición de un elemento cumple con esta condición: `(index < 0 || index >= size)`
+ - **Parámetros:** `(expr, index)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `index`: Recibe una posición de cualquier elemento.
+ - **Valor de retorno:** Retorna `1` si la posición no está en el rango establecido, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```c
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	int pos;
+	LinkedList* ptr_lk = newLinkedList();
+	add(ptr_lk, 10);
+	add(ptr_lk, 12);
+	add(ptr_lk, -11);
+	
+	printf("Ingrese una posicion que este en rango de 0 a %d:\n", size(ptr_lk)-1);
+	scanf("%d", &pos);
+	
+	if(isRange(ptr_lk, pos))
+	        printf("Posicion fuera de rango\n");
+	else
+		printf("Posicion valida!\n");
+	
+	delete(ptr_lk);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
 # <a name="add"></a> add
- - **Descripción:** Añade al final de la lista un objeto.
+ - **Descripción:** Añade al final de la lista un elemento.
  - **Parámetros:** `(expr, obj)`
    - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
    - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
@@ -173,12 +209,75 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
+# <a name="add_i"></a> add_i
+ - **Descripción:** Añade un nuevo elemento en una determinada posición de la lista. Esta función no verifica si la posición no está en el rango establecido (de `0` a `N-1`), por lo tanto, se recomienda hacer una comprobación antes de invocar esta función, de lo contrario, hay la posibilidad que la rutina ocasione una falla de segmentación (acceder a memoria que no le pertenece al programa).
+ - **Parámetros:** `(expr, index, obj)`
+   - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
+   - `index`: Recibe la posición donde se quiere añadir el nuevo elemento.
+   - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
+ - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	int pos, numb;
+	/* Crea la lista vacía */
+	ArrayList* ptr_al = newArrayList();
+	/* Añade los elementos */
+    add(ptr_al, 1);
+    add(ptr_al, 2);
+    add(ptr_al, 3);
+	
+	/* Añadimos nuevos elementos en X posiciones */
+	add_i(ptr_al, 0, -1);
+	add_i(ptr_al, 1, -2);
+	
+	/* Imprimimos los elementos actualizados */
+	foreach(int, num, ptr_al)
+		printf("%d\n", *num);
+	
+	/* Pedir al usuario una posicion */
+	printf("Ingrese una posicion:\n");
+	scanf("%d", &pos);
+	
+	/* 
+		Verificamos que la posición cumpla con esta condición:
+		pos < 0 || pos >= ptr_al->count
+	*/
+	if(isRange(ptr_al, pos))
+	{
+		printf("La posicion debe estar en el rango de 0 a %d\n", size(ptr_al)-1);
+		return 1;
+	}
+	/* Pedir al usuario un nuevo elemento */
+	printf("Ingrese un numero:\n");
+	scanf("%d", &numb);
+	/* Añadimos ese elemento en la posición que quiera el usuario */
+	if(add_i(ptr_al, pos, numb))
+	{
+		printf("Error: No se pudo añadir el nuevo elemento!");
+		return 1;
+	}
+	/* Imprimimos la lista*/
+	foreach(int, num, ptr_al)
+		printf("%d\n", *num);
+	
+	/* Liberamos memoria */
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
 # <a name="get"></a> get
  - **Descripción:** Obtiene un elemento de la lista.
  - **Parámetros:** `(expr, index)`
    - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
    - `index`: Recibe la posición del elemento.
- - **Valor de retorno:** Retorna `NULL` si el índice que se pasó no está en el rango de 0 a N-1 (donde `N` es la cantidad actual de elementos de la lista), de lo contrario, retorna la dirección base del objeto.
+ - **Valor de retorno:** Retorna `NULL` si el índice que se pasó no está en el rango de `0` a `N-1` (donde `N` es la cantidad actual de elementos de la lista), de lo contrario, retorna la dirección base del objeto.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -205,12 +304,12 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="set"></a> set
- - **Descripción:** Asigna un nuevo elemento a X posición de la lista.
+ - **Descripción:** Asigna un nuevo elemento a `X` posición de la lista. Se debe tomar en cuenta que está función no verifica si la posición está en el rango establecido (de `0` a `N-1`), por lo tanto, se recomienda hacer una comprobación antes de invocar esta función, de lo contrario, la rutina puede ocasionar una falla de segmentación (acceder a memoria que no le pertenece al programa).
  - **Parámetros:** `(expr, index, newObject)`
    - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
    - `index`: Recibe la posición del elemento.
    - `newObject`: Recibe un nuevo objeto en la cual será el reemplazo del anterior.
- - **Valor de retorno:** Retorna `NULL` si el índice que se pasó no está en el rango de 0 a N-1 (donde `N` es la cantidad actual de elementos de la lista) o también devolvería `NULL` si no se pudo reservar memoria para el nuevo objeto. De lo contrario, la función retorna la dirección base del objeto que estaba antes en la lista.
+ - **Valor de retorno:** Retorna `NULL` si no se pudo reservar memoria para el nuevo objeto, de lo contrario, devuelve la dirección base del objeto que estaba antes en la lista.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -230,8 +329,8 @@ int main(void)
       printf("Ingrese una posicion [0-%d]:\n", size(ptr_al) - 1);
       scanf("%d", &pos);
 	
-      /* Validamos si la posición está afuera de rango */
-      if(pos < 0 || pos >= size(ptr_al))
+      /* Validamos si la posición está fuera de rango */
+      if(isRange(ptr_al, pos))
       {
            printf("Error: La posicion debe estar en el rango de 0 a %d\n", size(ptr_al) - 1);
            return 1;
@@ -717,6 +816,67 @@ int main(void)
           printf("%s\n", name);
         /* Como la lista fue ordenada de forma descendente, hay que pasar la función nameCompare_desc */
         printf("Elemento buscado: %s\n", (char*)bSearch(ptr_al, "Jose", nameCompare_desc));
+
+	delete(ptr_al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="bSearch_i"></a> bSearch_i
+ - **Descripción:** Busca un determinado elemento usando el algoritmo de la búsqueda binaria. Se requiere que la lista esté ordenada, de lo contrario, no funcionará.
+ - **Parámetros:** `(expr, key, compare)`
+   - `expr`: Recibe un argumento de tipo `ArrayList`.
+   - `key`: Recibe el elemento que se quiere buscar. Debe recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
+     **Ejemplo del error:** `bSearch_i(al, 23, equals); //Error: 23 es un literal.`
+   - `compare`: Recibe la dirección de una función que compara dos elementos.
+
+     El prototipo de esta función debe ser: `int compare(const void* p1, const void* p2);`
+     - Valor de retorno:
+       - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
+`p2`.
+       - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que apunte  `p2`.
+ - **Valor de retorno:** Retorna `-1` si el elemento no se encuentra en la lista, de lo contrario, retorna la posición donde esté el elemento.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <string.h> /* strcmp */
+#include <lst/List.h>
+
+int nameCompare_asc(const void* p1, const void* p2)
+{ 
+    return strcmp(p1, p2);
+}
+
+int nameCompare_desc(const void* p1, const void* p2)
+{ 
+    return strcmp(p2, p1);
+}
+
+int main(void)
+{
+	ArrayList* ptr_al = newArrayList();
+        add(ptr_al, "David");
+        add(ptr_al, "Jose");
+        add(ptr_al, "Pepito");
+        add(ptr_al, "Johan");
+
+        /* Ordenamos la lista de forma ascendente */
+        bsort(ptr_al, nameCompare_asc);
+        /*Imprimimos la lista ordenada */
+        foreach(char, name, ptr_al)
+          printf("%s\n", name);
+        /* Como la lista fue ordenada de forma ascendente, hay que pasar la función nameCompare_asc */
+        printf("La posicion donde se encuentra el elemento: %d\n", bSearch_i(ptr_al, "Jose", nameCompare_asc));
+
+        /* Ordenamos la lista de forma descendente */
+        bsort(ptr_al, nameCompare_desc);
+        /*Imprimimos la lista ordenada */
+        foreach(char, name, ptr_al)
+          printf("%s\n", name);
+        /* Como la lista fue ordenada de forma descendente, hay que pasar la función nameCompare_desc */
+        printf("La posicion donde se encuentra el elemento: %d\n", bSearch_i(ptr_al, "Jose", nameCompare_desc));
 
 	delete(ptr_al);
 	return 0;
