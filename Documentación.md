@@ -145,7 +145,8 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="isRange"></a> isRange
- - **Descripción:** Verifica si la posición de un elemento cumple con esta condición: `(index < 0 || index >= size)`
+ - **Descripción:** Verifica si la posición de un elemento cumple con esta condición: 
+                    `(index < 0 || index >= size)`
  - **Parámetros:** `(expr, index)`
    - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
    - `index`: Recibe una posición de cualquier elemento.
@@ -163,7 +164,7 @@ int main(void)
 	add(ptr_lk, 12);
 	add(ptr_lk, -11);
 	
-	printf("Ingrese una posicion que este en rango de 0 a %d:\n", size(ptr_lk)-1);
+	printf("Ingrese una posicion que este en el rango de 0 a %d:\n", size(ptr_lk)-1);
 	scanf("%d", &pos);
 	
 	if(isRange(ptr_lk, pos))
@@ -227,9 +228,9 @@ int main(void)
 	/* Crea la lista vacía */
 	ArrayList* ptr_al = newArrayList();
 	/* Añade los elementos */
-    add(ptr_al, 1);
-    add(ptr_al, 2);
-    add(ptr_al, 3);
+        add(ptr_al, 1);
+        add(ptr_al, 2);
+        add(ptr_al, 3);
 	
 	/* Añadimos nuevos elementos en X posiciones */
 	add_i(ptr_al, 0, -1);
