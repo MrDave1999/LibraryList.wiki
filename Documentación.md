@@ -146,7 +146,7 @@ int main(void)
 
 # <a name="isRange"></a> isRange
  - **Descripción:** Verifica si la posición de un elemento cumple con esta condición: 
-                    `(index < 0 || index >= size)`
+   `(index < 0 || index >= size)`
  - **Parámetros:** `(expr, index)`
    - `expr`: Recibe un argumento de tipo `ArrayList` o `LinkedList`.
    - `index`: Recibe una posición de cualquier elemento.
