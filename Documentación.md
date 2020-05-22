@@ -887,8 +887,9 @@ int main(void)
 
 # <a name="setCapacity"></a> setCapacity
  - **Descripción:** Establece una nueva capacidad **inicial** de almacenamiento para un `ArrayList`.
- - **Parámetros:** `(expr)`
+ - **Parámetros:** `(expr, newCapacity)`
    - `expr`: Recibe un argumento de tipo `ArrayList`.
+   - `newCapacity`: Recibe la nueva capacidad inicial que tendrá el *array*. 
  - **Valor de retorno:** Retorna `1` si hubo una falla al momento de asignar memoria dinámica, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
@@ -897,10 +898,29 @@ int main(void)
 
 int main(void)
 {
+	/* Creamos la lista vacía */
 	ArrayList* ptr_al = newArrayList();
-        /* La capacidad inicial ahora es de 2 */
-        setCapacity(ptr_al, 2);
+        /* La capacidad inicial ahora es de 5 */
+        setCapacity(ptr_al, 5);
+	/* Añadimos los elementos */
         add(ptr_al, 23.2f);
+	add(ptr_al, 23.8f);
+	add(ptr_al, 255.3f);
+	add(ptr_al, 2322.3f);
+	add(ptr_al, 23343.3f);
+	/* Imprimimos la lista */
+	foreach(float, n, ptr_al)
+		printf("%f\n", *n);
+	/* Imprimimos la capacidad actual */
+	printf("\n-> Capacidad actual: %d\n", ptr_al->capacity);
+	/* Aumentamos la capacidad de 5 a 10 */
+	setCapacity(ptr_al, 10);
+	/* Añadimos dos elementos mas */
+	add(ptr_al, 232.2f);
+	add(ptr_al, 232.22f);
+	/* Imprimimos la nueva capacidad */
+	printf("\n-> Nueva capacidad: %d\n", ptr_al->capacity);
+	/* Liberamos la memoria */
 	delete(ptr_al);
 	return 0;
 }
