@@ -768,7 +768,7 @@ int main(void)
  - **Parámetros:** `(expr, key, compare)`
    - `expr`: Recibe un argumento de tipo `ArrayList`.
    - `key`: Recibe el elemento que se quiere buscar. Debe recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
-     **Ejemplo del error:** `bSearch(al, 23, equals); //Error: 23 es un literal.`
+     **Ejemplo del error:** `bSearch(al, 23, compare); //Error: 23 es un literal.`
    - `compare`: Recibe la dirección de una función que compara dos elementos.
 
      El prototipo de esta función debe ser: `int compare(const void* p1, const void* p2);`
@@ -829,7 +829,7 @@ int main(void)
  - **Parámetros:** `(expr, key, compare)`
    - `expr`: Recibe un argumento de tipo `ArrayList`.
    - `key`: Recibe el elemento que se quiere buscar. Debe recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
-     **Ejemplo del error:** `bSearch_i(al, 23, equals); //Error: 23 es un literal.`
+     **Ejemplo del error:** `bSearch_i(al, 23, compare); //Error: 23 es un literal.`
    - `compare`: Recibe la dirección de una función que compara dos elementos.
 
      El prototipo de esta función debe ser: `int compare(const void* p1, const void* p2);`
