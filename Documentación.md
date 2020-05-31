@@ -389,7 +389,7 @@ int main(void)
 	/* La variable "numero" es el "key". */
 	printf("Ingrese el numero que quieras modificar:");
 	scanf("%d", &numero);
-	/* La variable "numeroNumero" es el "newElement". */
+	/* La variable "nuevoNumero" es el "newElement". */
 	printf("\nIngrese el nuevo numero: ");
 	scanf("%d", &nuevoNumero);
 	/* 
