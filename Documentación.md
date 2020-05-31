@@ -324,7 +324,11 @@ int main(void)
 	addSorted(listNums, 8);
 	addSorted(listNums, 1);
 	addSorted(listNums, -1);
-	
+
+	/* Imprimir la lista ordenada. */
+        foreach(int, num, listNums)
+           printf("%d\n", *num);
+
 	delete(listNums);
 	return 0;
 }
@@ -333,13 +337,86 @@ int main(void)
 
 # <a name="findSorted"></a> findSorted
  - **Descripción:** Busca un elemento en la lista ordenada para poder modificar el elemento. Esta función se encarga que la lista **siempre** quede ordenada.
- - **Parámetros:** 
-   - 
-   - 
+ - **Parámetros:** `(expr, key, newElement, equals)`
+   - `expr`: Recibe un puntero de tipo `LinkedList`.
+   - `key`: Recibe el elemento que se quiere buscar para poderlo modificar. 
+   - `newElement`: Recibe el nuevo elemento que posiblemente hará que la lista quede desordenada.
+
+   Tanto el parámetro `key` como `newElement` deben recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
+
+   **Ejemplo del error:** `findSorted(lk, 23, 100, equals); //Error: 23 y 100 es un literal.`
+   - `equals`: Recibe la dirección de una función en la cual servirá para buscar el elemento que se quiera modificar.
+
+     El prototipo de esta función debe ser: `boolean equals(const void* p1, const void* pKey);`
+     - Valor de retorno:
+       - Si la función retorna `true`, es porque el elemento que apunta `p1` es igual al elemento que apunte `pKey`.
+       - Si la función retorna `false`, es porque el elemento que apunta `p1` no es igual al elemento que apunte `pKey`.
  - **Valor de retorno:** Retorna `NULL` si no pudo encontrar el elemento, de lo contrario, devuelve la dirección base del objeto hallado.
  - **Ejemplo de uso:**
 ```C
+#include <stdio.h>
+#include <lst/List.h>
 
+/* Esta función indica que la lista se ordenará de forma ascendente. */
+int ordenarAsc(const void* p1, const void* p2)
+{
+	return *(int*)p1 - *(int*)p2;
+}
+
+/* Esta función servirá para encontrar el elemento que queramos modificar. */
+boolean encontrarNumero(const void* p1, const void* key)
+{
+	return *(int*)p1 == *(int*)key;
+}
+
+int main(void)
+{
+	int numero;
+	int nuevoNumero;
+	int* numeroEncontrado;
+	LinkedList* listNums = newSortedList(ordenarAsc);
+	/* La función addSorted invoca internamente la función ordenarAsc. */
+	addSorted(listNums, 10);
+	addSorted(listNums, 5);
+	addSorted(listNums, 8);
+	addSorted(listNums, 1);
+	addSorted(listNums, -1);
+	
+	/*
+		La función anterior debe ordenar los elementos de esta forma:
+		-1, 1, 5, 8, 10
+	*/
+	/* La variable "numero" es el "key". */
+	printf("Ingrese el numero que quieras modificar:");
+	scanf("%d", &numero);
+	/* La variable "numeroNumero" es el "newElement". */
+	printf("\nIngrese el nuevo numero: ");
+	scanf("%d", &nuevoNumero);
+	/* 
+		La función findSorted invocará a las funciones: 
+		-> encontrarNumero.
+		-> ordenarAsc.
+	*/
+	numeroEncontrado = findSorted(listNums, &numero, &nuevoNumero, encontrarNumero);
+	if(numeroEncontrado == NULL)
+	{
+		printf("El numero %d no se encuentran en la lista\n", numero);
+		return 1;
+	}
+	/* Actualizamos el elemento encontrado. */
+	*numeroEncontrado = nuevoNumero;
+	
+	foreach(int, num, listNums)
+		printf("%d\n", *num);
+	
+	/*
+		Si "key" = 5 y "newElement" = 20
+		La salida en pantalla debería ser:
+		-1, 1, 8, 10, 20
+	*/
+	delete(listNums);
+	return 0;
+}
 ```
  - [Volver al índice](#indice)
 
