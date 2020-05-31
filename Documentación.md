@@ -1,9 +1,15 @@
 # <a name="indice"></a> Índice
 - [registers](#registers)
 - [foreach](#foreach)
-- [new](#new)
+- [newLinkedList](#newLinkedList)
+- [newSortedList](#newSortedList)
+- [newArrayList](#newArrayList)
+- [newStack](#newStack)
+- [newQueue](#newQueue)
 - [isRange](#isRange)
 - [add](#add)
+- [addSorted](#addSorted)
+- [findSorted](#findSorted)
 - [add_i](#add_i)
 - [get](#get)
 - [set](#set)
@@ -40,18 +46,16 @@
 
 int main(void)
 {
-	/* Creamos 30 estructuras de datos */
+	/* Creamos 20 estructuras de datos */
 	for(int i = 0; i != 10; ++i)
 	{
 		newLinkedList();
-		newStack();
 		newArrayList();
 	}
-	
+
 	/* Imprimimos la cantidad de estructuras de datos */
 	printf("El programa tiene %d LinkedList\n", registers[LINKEDLIST].count);
 	printf("El programa tiene %d ArrayList\n", registers[ARRAYLIST].count);
-	printf("El programa tiene %d Stack\n", registers[STACK].count);
 	
 	/* Liberamos todas las estructuras de datos */
 	freeALL();
@@ -118,27 +122,117 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-# <a name="new"></a> new
- - **Descripción:** Existen diferentes formas para crear una lista vacía:
-   - `newLinkedList()`: Crea una lista enlazada vacía.
-   - `newArrayList()`: Crea un vector de objetos vacío.
-   - `newQueue()`: Crea una cola vacía.
-   - `newStack()`: Crea una pila vacía.
+# <a name="newLinkedList"></a> newLinkedList
+ - **Descripción:** Crea una lista doblemente enlazada con `0` elementos.
  - **Parámetros:** Vacío.
- - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retornará una dirección de memoria válida para el programa.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `LinkedList`.
  - **Ejemplo de uso:**
 ```C
+#include <stdio.h>
 #include <lst/List.h>
 
 int main(void)
 {
-	LinkedList* ptr_lk = newLinkedList();
-        ArrayList* ptr_al = newArrayList();
-        Stack* ptr_st = newStack();
-        Queue* ptr_qe = newQueue();
+	LinkedList* lk = newLinkedList();
+        printf("Elementos: %d\n", lk->count);
+        delete(lk);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
 
-        /* Libera todos los recursos que se haya reservado con new */
-        freeALL();
+# <a name="newSortedList"></a> newSortedList
+ - **Descripción:** Crea una lista ordenada con `0` elementos. 
+ - **Parámetros:** `(compare)`
+   - `compare`: Indica la manera como se va a ordenar los elementos. Por ejemplo, en orden ascendente o descendente. 
+
+     El prototipo de esta función debe ser: `int compare(const void* p1, const void* p2);`
+     - Valor de retorno:
+       - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
+`p2`.
+       - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que apunte  `p2`.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `LinkedList`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+typedef struct 
+{
+	int edad;
+	char nombre[24];
+}Persona;
+
+/* Esta función define la forma como se ordenará la lista enlazada. */
+int OrdenarPorEdad(const void* p1, const void* p2)
+{
+	return ((Persona*)p1)->edad - ((Persona*)p2)->edad;
+}
+
+int main(void)
+{
+    LinkedList* lk = newSortedList(OrdenarPorEdad);
+    printf("Elementos: %d\n", lk->count);
+    delete(lk);
+    return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="newArrayList"></a> newArrayList
+ - **Descripción:** Crea un arreglo dinámico vacío.
+ - **Parámetros:** Vacío.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `ArrayList`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* al = newArrayList();
+        printf("Elementos: %d\n", al->count);
+        printf("Capacidad: %d\n", al->capacity);
+        delete(al);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="newStack"></a> newStack
+ - **Descripción:** Crea una pila vacía. La forma como se implementa esta pila es usando una lista enlazada simple.
+ - **Parámetros:** Vacío.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `Stack`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	Stack* st = newStack();
+        printf("Elementos: %d\n", st->count);
+        delete(st);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="newQueue"></a> newQueue
+ - **Descripción:** Crea una cola vacía. La forma como se implementa esta cola es a través de una lista enlazada simple.
+ - **Parámetros:** Vacío.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `Queue`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	Queue* qe = newQueue();
+        printf("Elementos: %d\n", qe->count);
+        delete(qe);
 	return 0;
 }
 ```
@@ -207,6 +301,30 @@ int main(void)
 	freeALL();
 	return 0;
 }
+```
+ - [Volver al índice](#indice)
+
+# <a name="addSorted"></a> addSorted
+ - **Descripción:** 
+ - **Parámetros:** 
+   - 
+   - 
+ - **Valor de retorno:** 
+ - **Ejemplo de uso:**
+```C
+
+```
+ - [Volver al índice](#indice)
+
+# <a name="findSorted"></a> findSorted
+ - **Descripción:** 
+ - **Parámetros:** 
+   - 
+   - 
+ - **Valor de retorno:** 
+ - **Ejemplo de uso:**
+```C
+
 ```
  - [Volver al índice](#indice)
 
