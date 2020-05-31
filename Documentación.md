@@ -299,23 +299,44 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="addSorted"></a> addSorted
- - **Descripción:** 
- - **Parámetros:** 
-   - 
-   - 
- - **Valor de retorno:** 
+ - **Descripción:** Añade un elemento de forma ordenada en la lista.
+ - **Parámetros:** `(expr, obj)`
+   - `expr`: Recibe un puntero de tipo `LinkedList`.
+   - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
+ - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
+#include <stdio.h>
+#include <lst/List.h>
 
+/* Esta función indica que la lista se ordenará de forma ascendente. */
+int ordenarAsc(const void* p1, const void* p2)
+{
+	return *(int*)p1 - *(int*)p2;
+}
+
+int main(void)
+{
+	LinkedList* listNums = newSortedList(ordenarAsc);
+	/* La función addSorted invoca internamente la función ordenarAsc. */
+	addSorted(listNums, 10);
+	addSorted(listNums, 5);
+	addSorted(listNums, 8);
+	addSorted(listNums, 1);
+	addSorted(listNums, -1);
+	
+	delete(listNums);
+	return 0;
+}
 ```
  - [Volver al índice](#indice)
 
 # <a name="findSorted"></a> findSorted
- - **Descripción:** 
+ - **Descripción:** Busca un elemento en la lista ordenada para poder modificar el elemento. Esta función se encarga que la lista **siempre** quede ordenada.
  - **Parámetros:** 
    - 
    - 
- - **Valor de retorno:** 
+ - **Valor de retorno:** Retorna `NULL` si no pudo encontrar el elemento, de lo contrario, devuelve la dirección base del objeto hallado.
  - **Ejemplo de uso:**
 ```C
 
@@ -466,7 +487,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="oremove"></a> oremove
- - **Descripción:** Elimina un elemento de la lista a través de una clave.
+ - **Descripción:** Elimina un elemento de la lista según su clave.
  - **Parámetros:** `(expr, key, equals)`
    - `expr`: Recibe un puntero de tipo `ArrayList` o `LinkedList`.
    - `key`: Recibe el elemento que se quiere eliminar. Debe recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
@@ -562,7 +583,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="iremove"></a> iremove
- - **Descripción:** Elimina un elemento de la lista a partir de un índice.
+ - **Descripción:** Elimina un elemento de la lista según su índice.
  - **Parámetros:** `(expr, index)`
    - `expr`: Recibe un puntero de tipo `ArrayList` o `LinkedList`.
    - `index`: Recibe el índice del elemento que se quiere eliminar y empieza de `0` a `N-1`.
@@ -613,7 +634,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="find"></a> find
- - **Descripción:** Busca un elemento de la lista a partir de una clave.
+ - **Descripción:** Busca un elemento de la lista según su clave.
  - **Parámetros:** `(expr, key, equals)`
    - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
    - `key`: Recibe el elemento que se quiere buscar. Debe recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
