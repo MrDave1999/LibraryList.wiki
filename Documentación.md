@@ -62,6 +62,7 @@ int main(void)
 	return 0;
 }
 ```
+ - [Volver al índice](#indice)
 
 # <a name="foreach"></a> foreach
 
@@ -72,6 +73,7 @@ int main(void)
       - `nameList`: El nombre de la lista donde están los elementos.
 - **Ejemplo:**
 ```C
+#include <stdio.h>
 #include <stdlib.h> /* malloc */
 #include <lst/List.h>
 
@@ -515,7 +517,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="set"></a> set
- - **Descripción:** Asigna un nuevo elemento a `X` posición de la lista. Se debe tomar en cuenta que está función no verifica si la posición está en el rango establecido (de `0` a `N-1`), por lo tanto, se recomienda hacer una comprobación antes de invocar esta función, de lo contrario, la rutina puede ocasionar una falla de segmentación (acceder a memoria que no le pertenece al programa).
+ - **Descripción:** Reemplaza el elemento de una determinada posición con el elemento especificado. Se debe tomar en cuenta que está función no verifica si la posición está en el rango establecido (de `0` a `N-1`), por lo tanto, se recomienda hacer una comprobación antes de invocar esta función, de lo contrario, la rutina puede ocasionar una falla de segmentación (acceder a memoria que no le pertenece al programa).
  - **Parámetros:** `(expr, index, newObject)`
    - `expr`: Recibe un puntero de tipo `ArrayList` o `LinkedList`.
    - `index`: Recibe la posición del elemento.
@@ -604,7 +606,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="removeAll"></a> removeAll
- - **Descripción:** Elimina más de un elemento de la lista.
+ - **Descripción:** Elimina el elemento con más aparición en la lista.
  - **Parámetros:** `(expr, key, equals)`
    - `expr`: Recibe un puntero de tipo `ArrayList` o `LinkedList`.
    - `key`: Recibe el elemento que se quiere eliminar. Debe recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
