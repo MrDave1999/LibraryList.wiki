@@ -510,6 +510,7 @@ int main(void)
 	if(numeroEncontrado == NULL)
 	{
 		printf("El numero %d no se encuentran en la lista\n", numero);
+                delete(listNums);
 		return 1;
 	}
 	/* Actualizamos el elemento encontrado. */
@@ -570,6 +571,7 @@ int main(void)
 	if(isRange(ptr_al, pos))
 	{
 		printf("La posicion debe estar en el rango de 0 a %d\n", size(ptr_al)-1);
+                delete(ptr_al);
 		return 1;
 	}
 	/* Pedir al usuario un nuevo elemento */
@@ -579,6 +581,7 @@ int main(void)
 	if(add_i(ptr_al, pos, numb))
 	{
 		printf("Error: No se pudo añadir el nuevo elemento!");
+                delete(ptr_al);
 		return 1;
 	}
 	/* Imprimimos la lista*/
@@ -653,6 +656,7 @@ int main(void)
       if(isRange(ptr_al, pos))
       {
            printf("Error: La posicion debe estar en el rango de 0 a %d\n", size(ptr_al) - 1);
+           delete(ptr_al);
            return 1;
       }
       /* Recuperamos el elemento anterior */
@@ -661,12 +665,14 @@ int main(void)
       if(elementPrev == NULL)
       {
            printf("Error: Hubo una falla al momento de asignar el nuevo elemento");
+           delete(ptr_al);
            return 1;
       }
       printf("Elemento Anterior: %d\n", *elementPrev);
       /* Liberamos el objeto, de lo contrario, habrá fuga de memoria */
       free(elementPrev);
       printf("Nuevo elemento: %d\n, *(int*)get(ptr_al, pos));  
+      delete(ptr_al);
       return 0;
 }
 ```
@@ -1438,10 +1444,10 @@ int main(void)
 	if(full(aq))
 	{
 		printf("La cola esta llena!\n");
+                delete(aq);
 		return 1;
 	}
-	enqueue(aq, 100);
-	delete(aq);
+        enqueue(aq, 1000);
 	return 0;
 }
 ```
