@@ -99,7 +99,7 @@ int main(void)
 
 - **Funciones para poder iterar una lista:**
     - `getDefault`: Retorna el primer elemento de la lista y es el valor por defecto que se le puede asignar a una variable.
-    - `hasNext`: Retorna `1` si la iteración tiene más elementos, de lo contrario, devuelve `0`.
+    - `hasNext`: Retorna `1` si hay más elementos que recorrer, de lo contrario, devuelve `0`.
     - `getNext`: Retorna el siguiente elemento de la lista.
 
 - **Ejemplo de uso:**
@@ -1251,7 +1251,7 @@ int main(void)
  - **Parámetros:** `(expr, obj)`
    - `expr`: Recibe un puntero de tipo `LinkedStack`, `LinkedList` o `ArrayStack`.
    - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
- - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
+ - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria o si la lista está llena, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -1335,7 +1335,7 @@ int main(void)
  - **Parámetros:** `(expr, obj)`
    - `expr`: Recibe un puntero de tipo `LinkedQueue`, `ArrayQueue` o `LinkedList`.
    - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
- - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
+ - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria o si la lista está llena, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -1416,12 +1416,33 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="full"></a> full
- - **Descripción:** 
+ - **Descripción:** Verifica si la pila o cola están llenas.
  - **Parámetros:** `(expr)`
    - `expr`: Recibe un puntero de tipo `ArrayQueue` o `ArrayStack`.
- - **Valor de retorno:** 
+ - **Valor de retorno:** Retorna `1` si la pila o cola está llena, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
+#include <stdio.h>
+#include <lst/List.h>
 
+int main(void)
+{
+	ArrayQueue* aq = newArrayQueue(5);
+	enqueue(aq, 2);
+	enqueue(aq, 3);
+	enqueue(aq, 5);
+	enqueue(aq, 1);
+	enqueue(aq, 87);
+	
+	/* Verifica si la cola llegó a su límite, en este caso solo acepta hasta 5 elementos. */
+	if(full(aq))
+	{
+		printf("La cola esta llena!\n");
+		return 1;
+	}
+	enqueue(aq, 100);
+	delete(aq);
+	return 0;
+}
 ```
  - [Volver al índice](#indice)
