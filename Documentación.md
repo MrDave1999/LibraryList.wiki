@@ -1,11 +1,15 @@
 # <a name="indice"></a> Índice
 - [registers](#registers)
+- [setContainer](#setContainer)
+- [iterator](#iterator)
 - [foreach](#foreach)
 - [newLinkedList](#newLinkedList)
 - [newSortedList](#newSortedList)
 - [newArrayList](#newArrayList)
-- [newStack](#newStack)
-- [newQueue](#newQueue)
+- [newLinkedStack](#newLinkedStack)
+- [newLinkedQueue](#newLinkedQueue)
+- [newArrayStack](#newArrayStack)
+- [newArrayQueue](#newArrayQueue)
 - [isRange](#isRange)
 - [add](#add)
 - [addSorted](#addSorted)
@@ -34,6 +38,7 @@
 - [enqueue](#enqueue)
 - [dequeue](#dequeue)
 - [getFront](#getFront)
+- [full](#full)
 
 # <a name="registers"></a> registers
 
@@ -59,6 +64,66 @@ int main(void)
 	
 	/* Liberamos todas las estructuras de datos */
 	freeALL();
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="setContainer"></a> setContainer
+- **Descripción:** Inhabilita el contenedor donde se guarden las direcciones de cada objeto de tipo `ArrayList`, `LinkedList`, entre otros. Por defecto, el contenedor se encuentra habilitado.
+- **Parámetros:** `(value)`
+    - `value`: Si recibe el valor de `0`, inhabilita el contenedor, de lo contrario, si recibe `1`, lo habilita.
+- **Valor de retorno:** Vacío.
+- **Ejemplo de uso:**
+```c
+#include <lst/List.h>
+
+int main(void)
+{
+	/* El contenedor quedó inhabilitado. */
+	setContainer(0);
+	/* Se crean dos objetos de tipo ArrayList y LinkedList. */
+	newArrayList();
+	newLinkedList();
+	/* 
+		Por lo tanto esta función no liberará de memoria
+		los objetos creados con newArrayList y newLinkedList.
+	*/
+	freeALL();
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="iterator"></a> iterator
+
+- **Funciones para poder iterar una lista:**
+    - `getDefault`: Retorna el primer elemento de la lista y es el valor por defecto que se le puede asignar a una variable.
+    - `hasNext`: Retorna `1` si la iteración tiene más elementos, de lo contrario, devuelve `0`.
+    - `getNext`: Retorna el siguiente elemento de la lista.
+
+- **Ejemplo de uso:**
+```c
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	int* v;
+	ArrayList* al = newArrayList();
+	add(al, 10);
+	add(al, 20);
+	/* Le asignamos un elemento por defecto al puntero "v". */
+	v = getDefault(al);
+	/* Verificamos si hay elementos en la lista. */
+	while(hasNext(al))
+	{
+		/* Imprimimos el elemento. */
+		printf("Numero: %d\n", *v);
+		/* Le asignamos a "v" el siguiente elemento. */
+		v = getNext(al);
+	}
+	delete(al);
 	return 0;
 }
 ```
@@ -196,10 +261,10 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-# <a name="newStack"></a> newStack
+# <a name="newLinkedStack"></a> newLinkedStack
  - **Descripción:** Crea una pila vacía. La forma como se implementa esta pila es usando una lista enlazada simple.
  - **Parámetros:** Vacío.
- - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `Stack`.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `LinkedStack`.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -207,7 +272,7 @@ int main(void)
 
 int main(void)
 {
-	Stack* st = newStack();
+	LinkedStack* st = newLinkedStack();
         printf("Elementos: %d\n", st->count);
         delete(st);
 	return 0;
@@ -215,10 +280,10 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-# <a name="newQueue"></a> newQueue
+# <a name="newLinkedQueue"></a> newLinkedQueue
  - **Descripción:** Crea una cola vacía. La forma como se implementa esta cola es a través de una lista enlazada simple.
  - **Parámetros:** Vacío.
- - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `Queue`.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `LinkedQueue`.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -226,8 +291,50 @@ int main(void)
 
 int main(void)
 {
-	Queue* qe = newQueue();
+	LinkedQueue* qe = newLinkedQueue();
         printf("Elementos: %d\n", qe->count);
+        delete(qe);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="newArrayStack"></a> newArrayStack
+ - **Descripción:** Crea una pila vacía. La forma como se implementa esta pila es a través de un *array*.
+ - **Parámetros:** `(max)`
+     - `max`: Recibe el tamaño del *array*. Básicamente este tamaño representa la cantidad máxima de elementos que puede tener el array. El tamaño debe ser mayor `0`.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `ArrayStack`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+        /* Crea un pila vacía y solo aceptará hasta 8 elementos. */
+	ArrayStack* as = newArrayStack(8);
+        printf("Elementos: %d, Capacidad: %d\n", as->count, as->max);
+        delete(as);
+	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="newArrayQueue"></a> newArrayQueue
+ - **Descripción:** Crea una cola vacía. La forma como se implementa esta cola es a través de un *array circular*.
+ - **Parámetros:** `(max)`
+     - `max`: Recibe el tamaño del *array circular*. Básicamente este tamaño representa la cantidad máxima de elementos que puede tener el array. El tamaño debe ser mayor `0`.
+ - **Valor de retorno:** Devuelve `NULL` si la función no pudo asignar memoria, de lo contrario, retorna la dirección base de un *objeto* de tipo `ArrayQueue`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+        /* Crea un cola vacía y solo aceptará hasta 10 elementos. */
+	ArrayQueue* qe = newArrayQueue(10);
+        printf("Elementos: %d, Capacidad: %d\n", qe->count, qe->max);
         delete(qe);
 	return 0;
 }
@@ -238,7 +345,7 @@ int main(void)
  - **Descripción:** Verifica si la posición de un elemento cumple con esta condición: 
    `(index < 0 || index >= size)`
  - **Parámetros:** `(expr, index)`
-   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
+   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `LinkedQueue`, `LinkedStack`, `ArrayQueue` o `ArrayStack`.
    - `index`: Recibe una posición de cualquier elemento.
  - **Valor de retorno:** Retorna `1` si la posición no está en el rango establecido, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
@@ -690,7 +797,7 @@ int main(void)
 # <a name="clear"></a> clear
  - **Descripción:** Elimina todos los elementos de una lista.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
+   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `LinkedQueue`, `LinkedStack`, `ArrayQueue` o `ArrayStack`.
  - **Valor de retorno:** Vacío.
  - **Ejemplo de uso:**
 ```C
@@ -715,7 +822,7 @@ int main(void)
 # <a name="find"></a> find
  - **Descripción:** Busca un elemento de la lista según su clave.
  - **Parámetros:** `(expr, key, equals)`
-   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
+   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `LinkedQueue`, `LinkedStack`, `ArrayQueue` o `ArrayStack`.
    - `key`: Recibe el elemento que se quiere buscar. Debe recibir la dirección de memoria de una variable, no puede ser un literal (a excepción de una cadena literal).
      **Ejemplo del error:** `find(al, 23, equals); //Error: 23 es un literal.`
    - `equals`: Recibe la dirección de una función que compara dos elementos.
@@ -755,7 +862,7 @@ int main(void)
 # <a name="size"></a> size
  - **Descripción:** Obtiene la cantidad de elementos de una lista.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
+   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `LinkedQueue`, `LinkedStack`, `ArrayQueue` o `ArrayStack`.
  - **Valor de retorno:** Retorna el tamaño actual de la lista.
  - **Ejemplo de uso:**
 ```C
@@ -777,7 +884,7 @@ int main(void)
 # <a name="isEmpty"></a> isEmpty
  - **Descripción:** Verifica si la lista está vacía.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
+   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `LinkedQueue`, `LinkedStack`, `ArrayQueue` o `ArrayStack`.
  - **Valor de retorno:** Retorna `1` si la lista está vacía, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
@@ -924,7 +1031,7 @@ int main(void)
 # <a name="delete"></a> delete
  - **Descripción:** Libera un objeto de tipo `List` con sus respectivos elementos.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `Queue` o `Stack`.
+   - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `LinkedQueue`, `LinkedStack`, `ArrayQueue` o `ArrayStack`.
  - **Valor de retorno:** Vacío.
  - **Ejemplo de uso:**
 ```C
@@ -1142,7 +1249,7 @@ int main(void)
 # <a name="push"></a> push
  - **Descripción:** Añade al principio de la lista un elemento.
  - **Parámetros:** `(expr, obj)`
-   - `expr`: Recibe un puntero de tipo `Stack` o `LinkedList`.
+   - `expr`: Recibe un puntero de tipo `LinkedStack`, `LinkedList` o `ArrayStack`.
    - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
  - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
@@ -1152,7 +1259,7 @@ int main(void)
 
 int main(void)
 {
-	Stack* elements = newStack();
+	LinkedStack* elements = newLinkedStack();
         push(elements , 23);
         push(elements , 25);
         push(elements , 23);
@@ -1171,7 +1278,7 @@ int main(void)
 # <a name="pop"></a> pop
  - **Descripción:** Elimina el último elemento que entró en la lista.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un puntero de tipo `Stack` o `LinkedList`.
+   - `expr`: Recibe un puntero de tipo `LinkedStack`, `LinkedList` o `ArrayStack`.
  - **Valor de retorno:** Retorna `NULL` si la lista está vacía, de lo contrario, devuelve el objeto eliminado (se requiere que sea liberado con la función `free`).
  - **Ejemplo de uso:**
 ```C
@@ -1181,7 +1288,7 @@ int main(void)
 
 int main(void)
 {
-	Stack* elements = newStack();
+	LinkedStack* elements = newLinkedStack();
         push(elements , 23);
         push(elements , 25);
         push(elements , 23);
@@ -1203,7 +1310,7 @@ int main(void)
 # <a name="getTop"></a> getTop
  - **Descripción:** Obtiene el último elemento que entró en la lista.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un puntero de tipo `Stack` o `LinkedList`.
+   - `expr`: Recibe un puntero de tipo `LinkedStack`, `LinkedList` o `ArrayStack`.
  - **Valor de retorno:** Retorna el último elemento que entró en la lista.
  - **Ejemplo de uso:**
 ```C
@@ -1212,7 +1319,7 @@ int main(void)
 
 int main(void)
 {
-	Stack* elements = newStack();
+	LinkedStack* elements = newLinkedStack();
         push(elements , 23);
         push(elements , 25);
         push(elements , 23);
@@ -1226,7 +1333,7 @@ int main(void)
 # <a name="enqueue"></a> enqueue
  - **Descripción:** Añade al final de la lista un elemento.
  - **Parámetros:** `(expr, obj)`
-   - `expr`: Recibe un puntero de tipo `Queue` o `LinkedList`.
+   - `expr`: Recibe un puntero de tipo `LinkedQueue`, `ArrayQueue` o `LinkedList`.
    - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
  - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
@@ -1236,7 +1343,7 @@ int main(void)
 
 int main(void)
 {
-	Queue* elements = newQueue();
+	LinkedQueue* elements = newLinkedQueue();
         enqueue(elements , 23);
         enqueue(elements , 25);
         enqueue(elements , 23);
@@ -1255,7 +1362,7 @@ int main(void)
 # <a name="dequeue"></a> dequeue
  - **Descripción:** Elimina el primer elemento que entró en la lista.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un puntero de tipo `Queue` o `LinkedList`.
+   - `expr`: Recibe un puntero de tipo `LinkedQueue`, `ArrayQueue` o `LinkedList`.
  - **Valor de retorno:** Retorna `NULL` si la lista está vacía, de lo contrario, devuelve el objeto eliminado (se requiere que sea liberado con la función `free`).
  - **Ejemplo de uso:**
 ```C
@@ -1265,7 +1372,7 @@ int main(void)
 
 int main(void)
 {
-	Queue* elements = newQueue();
+	LinkedQueue* elements = newLinkedQueue();
         int* element;
         enqueue(elements , 23);
         enqueue(elements , 25);
@@ -1288,7 +1395,7 @@ int main(void)
 # <a name="getFront"></a> getFront
  - **Descripción:** Obtiene el primer elemento de la lista.
  - **Parámetros:** `(expr)`
-   - `expr`: Recibe un puntero de tipo `Queue` o `LinkedList`.
+   - `expr`: Recibe un puntero de tipo `LinkedQueue`, `ArrayQueue` o `LinkedList`.
  - **Valor de retorno:** Retorna el primer elemento de la lista.
  - **Ejemplo de uso:**
 ```C
@@ -1297,7 +1404,7 @@ int main(void)
 
 int main(void)
 {
-	Queue* elements = newQueue();
+	LinkedQueue* elements = newLinkedQueue();
         enqueue(elements , 23);
         enqueue(elements , 25);
         enqueue(elements , 23);
@@ -1305,5 +1412,16 @@ int main(void)
 	delete(elements);
 	return 0;
 }
+```
+ - [Volver al índice](#indice)
+
+# <a name="full"></a> full
+ - **Descripción:** 
+ - **Parámetros:** `(expr)`
+   - `expr`: Recibe un puntero de tipo `ArrayQueue` o `ArrayStack`.
+ - **Valor de retorno:** 
+ - **Ejemplo de uso:**
+```C
+
 ```
  - [Volver al índice](#indice)
