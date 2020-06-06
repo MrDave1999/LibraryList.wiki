@@ -97,8 +97,8 @@ int main(void)
 
 # <a name="iterator"></a> iterator
 
-- **Funciones para poder iterar una lista:**
-    - `getDefault`: Retorna el primer elemento de la lista y es el valor por defecto que se le puede asignar a una variable.
+- **Funciones para poder recorrer una lista:**
+    - `setDefault`: Asigna un valor por defecto a las variables que use internamente el iterador.
     - `hasNext`: Retorna `1` si hay más elementos que recorrer, de lo contrario, devuelve `0`.
     - `getNext`: Retorna el siguiente elemento de la lista.
 
@@ -109,19 +109,18 @@ int main(void)
 
 int main(void)
 {
-	int* v;
 	ArrayList* al = newArrayList();
 	add(al, 10);
 	add(al, 20);
-	/* Le asignamos un elemento por defecto al puntero "v". */
-	v = getDefault(al);
+	/* Esto asigna el valor por defecto a las variables que use implícitamente el iterador. */
+	setDefault(al);
 	/* Verificamos si hay elementos en la lista. */
 	while(hasNext(al))
 	{
+                /* Le asignamos a "v" el siguiente elemento. */
+                int* v = getNext(al);
 		/* Imprimimos el elemento. */
 		printf("Numero: %d\n", *v);
-		/* Le asignamos a "v" el siguiente elemento. */
-		v = getNext(al);
 	}
 	delete(al);
 	return 0;
