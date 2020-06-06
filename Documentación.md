@@ -17,7 +17,7 @@
 - [add_i](#add_i)
 - [get](#get)
 - [set](#set)
-- [oremove](#oremove)
+- [kremove](#kremove)
 - [removeAll](#removeAll)
 - [iremove](#iremove)
 - [clear](#clear)
@@ -195,7 +195,10 @@ int main(void)
 int main(void)
 {
 	LinkedList* lk = newLinkedList();
-        printf("Elementos: %d\n", lk->count);
+        int nums[] = {1, 2, 3, 4};
+        for(int i = 0; i != 4; ++i)
+           add(lk, nums[i]);
+        printf("Cantidad de elementos: %d\n", size(lk));
         delete(lk);
 	return 0;
 }
@@ -234,7 +237,10 @@ int OrdenarPorEdad(const void* p1, const void* p2)
 int main(void)
 {
     LinkedList* lk = newSortedList(OrdenarPorEdad);
-    printf("Elementos: %d\n", lk->count);
+    int nums[] = {5, 2, -1, 20};
+    for(int i = 0; i != 4; ++i)
+        addSorted(lk, nums[i]);
+    printf("Elementos: %d\n", size(count));
     delete(lk);
     return 0;
 }
@@ -253,7 +259,10 @@ int main(void)
 int main(void)
 {
 	ArrayList* al = newArrayList();
-        printf("Elementos: %d\n", al->count);
+        int nums[] = {1, 2, 3, 4};
+        for(int i = 0; i != 4; ++i)
+           add(al, nums[i]);
+        printf("Elementos: %d\n", size(al));
         printf("Capacidad: %d\n", al->capacity);
         delete(al);
 	return 0;
@@ -273,7 +282,11 @@ int main(void)
 int main(void)
 {
 	LinkedStack* st = newLinkedStack();
-        printf("Elementos: %d\n", st->count);
+        int nums[] = {10, 22, 34, 45};
+        for(int i = 0; i != 4; ++i)
+           push(st, nums[i]);
+        free(pop(st));
+        printf("Elementos: %d\n", size(count));
         delete(st);
 	return 0;
 }
@@ -292,7 +305,11 @@ int main(void)
 int main(void)
 {
 	LinkedQueue* qe = newLinkedQueue();
-        printf("Elementos: %d\n", qe->count);
+        int nums[] = {12, 2, 333, 44};
+        for(int i = 0; i != 4; ++i)
+           enqueue(qe, nums[i]);
+        free(dequeue(qe));
+        printf("Elementos: %d\n", size(count));
         delete(qe);
 	return 0;
 }
@@ -313,6 +330,9 @@ int main(void)
 {
         /* Crea un pila vacía y solo aceptará hasta 8 elementos. */
 	ArrayStack* as = newArrayStack(8);
+        int nums[] = {2, 2, 3, 4};
+        for(int i = 0; i != 4; ++i)
+           push(as, nums[i]);
         printf("Elementos: %d, Capacidad: %d\n", as->count, as->max);
         delete(as);
 	return 0;
@@ -334,6 +354,9 @@ int main(void)
 {
         /* Crea un cola vacía y solo aceptará hasta 10 elementos. */
 	ArrayQueue* qe = newArrayQueue(10);
+        int nums[] = {1, 766, 34, 445};
+        for(int i = 0; i != 4; ++i)
+           enqueue(qe, nums[i]);
         printf("Elementos: %d, Capacidad: %d\n", qe->count, qe->max);
         delete(qe);
 	return 0;
@@ -678,7 +701,7 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-# <a name="oremove"></a> oremove
+# <a name="kremove"></a> kremove
  - **Descripción:** Elimina un elemento de la lista según su clave.
  - **Parámetros:** `(expr, key, equals)`
    - `expr`: Recibe un puntero de tipo `ArrayList` o `LinkedList`.
@@ -709,9 +732,9 @@ int main(void)
         add(ptr_al, 25);
         add(ptr_al, 232);
         key = 232;
-        printf("Delete: %d\n", oremove(ptr_al, &key, intEquals));
+        printf("Delete: %d\n", kremove(ptr_al, &key, intEquals));
         key = -121;
-        printf("Delete: %d\n", oremove(ptr_al, &key, intEquals));
+        printf("Delete: %d\n", kremove(ptr_al, &key, intEquals));
 	delete(ptr_al);
 	return 0;
 }
@@ -1257,7 +1280,7 @@ int main(void)
  - **Parámetros:** `(expr, obj)`
    - `expr`: Recibe un puntero de tipo `LinkedStack`, `LinkedList` o `ArrayStack`.
    - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
- - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria o si la lista está llena, de lo contrario, devuelve `0`.
+ - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -1266,12 +1289,12 @@ int main(void)
 int main(void)
 {
 	LinkedStack* elements = newLinkedStack();
-        push(elements , 23);
-        push(elements , 25);
-        push(elements , 23);
-        push(elements , 12);
-        push(elements , 444);
-        push(elements , 215);
+        push(elements, 23);
+        push(elements, 25);
+        push(elements, 23);
+        push(elements, 12);
+        push(elements, 444);
+        push(elements, 215);
         /* Imprimir elementos de la lista */ 
         foreach(int, element, elements)
           printf("%d\n", *element);
@@ -1295,12 +1318,12 @@ int main(void)
 int main(void)
 {
 	LinkedStack* elements = newLinkedStack();
-        push(elements , 23);
-        push(elements , 25);
-        push(elements , 23);
-        push(elements , 12);
-        push(elements , 444);
-        push(elements , 215);
+        push(elements, 23);
+        push(elements, 25);
+        push(elements, 23);
+        push(elements, 12);
+        push(elements, 444);
+        push(elements, 215);
         int* element = pop(elements);
         printf("Element deleted: %d\n", *element);
         free(element);
@@ -1326,9 +1349,9 @@ int main(void)
 int main(void)
 {
 	LinkedStack* elements = newLinkedStack();
-        push(elements , 23);
-        push(elements , 25);
-        push(elements , 23);
+        push(elements, 23);
+        push(elements, 25);
+        push(elements, 23);
         printf("Top element: %d\n", *(int*)getTop(elements));
 	delete(elements);
 	return 0;
@@ -1341,7 +1364,7 @@ int main(void)
  - **Parámetros:** `(expr, obj)`
    - `expr`: Recibe un puntero de tipo `LinkedQueue`, `ArrayQueue` o `LinkedList`.
    - `obj`: Recibe un argumento de cualquier tipo, ya sea una variable de tipo `int`, `float`, etc.
- - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria o si la lista está llena, de lo contrario, devuelve `0`.
+ - **Valor de retorno:** Retorna `1` si hubo una falla en la asignación de memoria, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
@@ -1350,12 +1373,12 @@ int main(void)
 int main(void)
 {
 	LinkedQueue* elements = newLinkedQueue();
-        enqueue(elements , 23);
-        enqueue(elements , 25);
-        enqueue(elements , 23);
-        enqueue(elements , 12);
-        enqueue(elements , 444);
-        enqueue(elements , 215);
+        enqueue(elements, 23);
+        enqueue(elements, 25);
+        enqueue(elements, 23);
+        enqueue(elements, 12);
+        enqueue(elements, 444);
+        enqueue(elements, 215);
         /* Imprimir elementos de la lista */ 
         foreach(int, element, elements)
           printf("%d\n", *element);
@@ -1380,12 +1403,12 @@ int main(void)
 {
 	LinkedQueue* elements = newLinkedQueue();
         int* element;
-        enqueue(elements , 23);
-        enqueue(elements , 25);
-        enqueue(elements , 23);
-        enqueue(elements , 12);
-        enqueue(elements , 444);
-        enqueue(elements , 215);
+        enqueue(elements, 23);
+        enqueue(elements, 25);
+        enqueue(elements, 23);
+        enqueue(elements, 12);
+        enqueue(elements, 444);
+        enqueue(elements, 215);
         for(int i = 0; i != 4; ++i)
         {
              element = dequeue(elements);
@@ -1411,9 +1434,9 @@ int main(void)
 int main(void)
 {
 	LinkedQueue* elements = newLinkedQueue();
-        enqueue(elements , 23);
-        enqueue(elements , 25);
-        enqueue(elements , 23);
+        enqueue(elements, 23);
+        enqueue(elements, 25);
+        enqueue(elements, 23);
         printf("Front element: %d\n", *(int*)getFront(elements));
 	delete(elements);
 	return 0;
