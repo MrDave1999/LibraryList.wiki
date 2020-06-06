@@ -944,7 +944,7 @@ int main(void)
        - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
        - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que apunte
 `p2`.
- - **Valor de retorno:** Vacío.
+ - **Valor de retorno:** Retorna `1` si la lista está vacía, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
 #include <stdio.h>
