@@ -98,9 +98,10 @@ int main(void)
 # <a name="iterator"></a> iterator
 
 - **Funciones para poder recorrer una lista:**
-    - `setDefault`: Asigna un valor por defecto a las variables que use internamente el iterador.
-    - `hasNext`: Retorna `1` si hay más elementos que recorrer, de lo contrario, devuelve `0`.
-    - `getNext`: Retorna el siguiente elemento de la lista.
+    - **setDefault:** Asigna un valor por defecto a las variables que use internamente el iterador.
+    - **hasNext:** Retorna `1` si hay más elementos que recorrer, de lo contrario, devuelve `0`.
+    - **getNext:** Retorna el siguiente elemento de la lista.
+    - **remv:** Elimina un elemento mientras recorres la lista. Esta función solo puede recibir un puntero que sea de tipo `ArrayList` o `LinkedList`. 
 
 - **Ejemplo de uso:**
 ```c
@@ -110,6 +111,7 @@ int main(void)
 int main(void)
 {
 	ArrayList* al = newArrayList();
+        add(al, 100);
 	add(al, 10);
 	add(al, 20);
 	/* Esto asigna el valor por defecto a las variables que use implícitamente el iterador. */
@@ -119,8 +121,17 @@ int main(void)
 	{
                 /* Le asignamos a "v" el siguiente elemento. */
                 int* v = getNext(al);
-		/* Imprimimos el elemento. */
-		printf("Numero: %d\n", *v);
+                if(*v == 10)
+                {
+		     /* Imprimimos el elemento. */
+		     printf("El numero %d pronto sera eliminado\n", *v);
+                     /* Eliminamos el elemento. */
+                     remv(al);
+                     /* 
+                         Ten en cuenta que no se pueda usar más el puntero "v" después de ejecutar la función "remv".
+                         Por lo tanto, si tratas de desreferenciar el puntero "v", probablemente ocurra un comportamiento extraño en tiempo de ejecución.
+                     */
+                }
 	}
 	delete(al);
 	return 0;
@@ -180,6 +191,43 @@ int main(void)
      return 0;
 }
 ```
+A partir de la versión `3.9` de LibraryList, se puede eliminar un elemento mientras recorres la lista. 
+**Ejemplo:**
+```c
+#include <stdio.h>
+#include <string.h> /* strcmp */
+#include <lst/List.h>
+
+int main(void)
+{
+	char nombre[24];
+	LinkedList* listaNombres = newLinkedList();
+	add(listaNombres, "Pepe");
+	add(listaNombres, "Josue");
+	add(listaNombres, "Dario");
+	add(listaNombres, "Danny");
+	printf("Ingrese un nombre que quieras buscar: ");
+	scanf("%24s", nombre);
+	
+	foreach(char, nom, listaNombres)
+	{
+		if(strcmp(nom, nombre) == 0)
+		{
+			printf("El nombre %s fue eliminado.\n", nom);
+                        /* Esta función eliminará el elemento de la lista. */
+			remv(listaNombres);
+                        /* Es totalmente ilegal usar el puntero "nom" después de "remv". */
+		}
+	}
+	printf("Lista actualizada:\n");
+	foreach(char, nom, listaNombres)
+		printf("%s\n", nom);
+		
+	delete(listaNombres);
+	return 0;
+}
+```
+
  - [Volver al índice](#indice)
 
 # <a name="newLinkedList"></a> newLinkedList
