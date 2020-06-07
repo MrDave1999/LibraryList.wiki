@@ -110,29 +110,32 @@ int main(void)
 
 int main(void)
 {
+	int nums[] = {2, 4, 2, 2, 5, 6, 2, 2, 7, 2};
 	ArrayList* al = newArrayList();
-        add(al, 100);
-	add(al, 10);
-	add(al, 20);
+	for(int i = 0; i != 10; ++i)
+		add(al, nums[i]);
 	/* Esto asigna el valor por defecto a las variables que use implícitamente el iterador. */
 	setDefault(al);
 	/* Verificamos si hay elementos en la lista. */
 	while(hasNext(al))
 	{
-                /* Le asignamos a "v" el siguiente elemento. */
-                int* v = getNext(al);
-                if(*v == 10)
-                {
-		     /* Imprimimos el elemento. */
-		     printf("El numero %d pronto sera eliminado\n", *v);
-                     /* Eliminamos el elemento. */
-                     remv(al);
-                     /* 
-                         Ten en cuenta que no se pueda usar más el puntero "v" después de ejecutar la función "remv".
-                         Por lo tanto, si tratas de desreferenciar el puntero "v", probablemente ocurra un comportamiento extraño en tiempo de ejecución.
-                     */
-                }
+             /* Le asignamos a "v" el siguiente elemento. */
+             int* v = getNext(al);
+             if(*v == 2)
+	     {
+		 /* Imprimimos el elemento. */
+		 printf("El numero %d pronto sera eliminado\n", *v);
+                 /* Eliminamos el elemento. */
+                 remv(al);
+                 /* 
+                    Ten en cuenta que no se pueda usar más el puntero "v" después de ejecutar la función "remv".
+                    Por lo tanto, si tratas de desreferenciar el puntero "v", probablemente ocurra un comportamiento extraño en tiempo de ejecución.
+                 */
+             }
 	}
+	printf("Lista actualizada:\n");
+	foreach(int, num, al)
+		printf("%d\n", *num);
 	delete(al);
 	return 0;
 }
@@ -191,7 +194,8 @@ int main(void)
      return 0;
 }
 ```
-A partir de la versión `3.9` de LibraryList, se puede eliminar un elemento mientras recorres la lista. 
+A partir de la versión `3.9` de LibraryList, se puede eliminar un elemento mientras recorres la lista.
+ 
 **Ejemplo:**
 ```c
 #include <stdio.h>
@@ -200,12 +204,11 @@ A partir de la versión `3.9` de LibraryList, se puede eliminar un elemento mien
 
 int main(void)
 {
+	char* nombres[] = {"Dario","Josue","Lorenzo","Dario","Dario","Danny","Pepe","Dario"};
 	char nombre[24];
 	LinkedList* listaNombres = newLinkedList();
-	add(listaNombres, "Pepe");
-	add(listaNombres, "Josue");
-	add(listaNombres, "Dario");
-	add(listaNombres, "Danny");
+	for(int i = 0; i != 8; ++i)
+		add(listaNombres, nombres[i]);
 	printf("Ingrese un nombre que quieras buscar: ");
 	scanf("%24s", nombre);
 	
