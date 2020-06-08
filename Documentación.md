@@ -1284,10 +1284,10 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="setCapacity"></a> setCapacity
- - **Descripción:** Establece una nueva capacidad **inicial** de almacenamiento para un `ArrayList`.
+ - **Descripción:** Establece una nueva capacidad máxima de almacenamiento para un `ArrayList`.
  - **Parámetros:** `(expr, newCapacity)`
    - `expr`: Recibe un puntero de tipo `ArrayList`.
-   - `newCapacity`: Recibe la nueva capacidad inicial que tendrá el *array*. 
+   - `newCapacity`: Recibe la cantidad máxima de elementos que puede almacenar el *array*. 
  - **Valor de retorno:** Retorna `1` si hubo una falla al momento de asignar memoria dinámica, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
