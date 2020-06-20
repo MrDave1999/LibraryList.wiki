@@ -38,7 +38,7 @@
 - [enqueue](#enqueue)
 - [dequeue](#dequeue)
 - [getFront](#getFront)
-- [full](#full)
+- [isFull](#isFull)
 
 # <a name="registers"></a> registers
 
@@ -1494,7 +1494,7 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-# <a name="full"></a> full
+# <a name="isFull"></a> isFull
  - **Descripción:** Verifica si la pila o cola están llenas.
  - **Parámetros:** `(expr)`
    - `expr`: Recibe un puntero de tipo `ArrayQueue` o `ArrayStack`.
@@ -1514,7 +1514,7 @@ int main(void)
 	enqueue(aq, 87);
 	
 	/* Verifica si la cola llegó a su límite, en este caso solo acepta hasta 5 elementos. */
-	if(full(aq))
+	if(isFull(aq))
 	{
 		printf("La cola esta llena!\n");
                 delete(aq);
