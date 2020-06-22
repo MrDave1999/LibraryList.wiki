@@ -100,7 +100,7 @@ int main(void)
 
 - **Descripción:** Permite recorrer una colección de objetos sin la necesidad de conocer los *detalles de implementación* (estos detalles nos indican como realmente se accede a los datos de la colección).
 - **Funciones:**
-    - **setDefault:** Inicializa la variable que usa el iterador para guardar la posición actual del elemento.
+    - **setDefault:** Inicializa y asigna un valor por defecto a la variable (aquí es donde se guarda la posición actual del elemento) que usa el iterador.
     - **hasNext:** Retorna `1` si hay más elementos que recorrer, de lo contrario, devuelve `0`.
     - **getNext:** Retorna el siguiente elemento de la lista.
     - **remv:** Elimina un elemento mientras recorres la lista. Esta función solo puede recibir un puntero que sea de tipo `ArrayList` o `LinkedList`. 
