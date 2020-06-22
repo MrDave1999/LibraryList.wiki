@@ -25,6 +25,7 @@
 - [size](#size)
 - [isEmpty](#isEmpty)
 - [bsort](#bsort)
+- [sort](#sort)
 - [min](#min)
 - [max](#max)
 - [delete](#delete)
@@ -97,8 +98,9 @@ int main(void)
 
 # <a name="iterator"></a> iterator
 
-- **Funciones para poder recorrer una lista:**
-    - **setDefault:** Asigna un valor por defecto a las variables que use internamente el iterador.
+- **Descripción:** Permite recorrer una colección de objetos sin la necesidad de conocer detalles de implementación.
+- **Funciones:**
+    - **setDefault:** Inicializa la variable que usa el iterador para guardar la posición actual del elemento.
     - **hasNext:** Retorna `1` si hay más elementos que recorrer, de lo contrario, devuelve `0`.
     - **getNext:** Retorna el siguiente elemento de la lista.
     - **remv:** Elimina un elemento mientras recorres la lista. Esta función solo puede recibir un puntero que sea de tipo `ArrayList` o `LinkedList`. 
@@ -144,6 +146,7 @@ int main(void)
 
 # <a name="foreach"></a> foreach
 
+- **Descripción:** Permite recorrer una colección de objetos sin la necesidad de usar el *iterador* de forma explícita.
 - **Sintaxis:** `foreach(typeData, name, nameList)`
     - Parámetros:
       - `typeData`: Tipo de dato de la variable.
@@ -1030,6 +1033,28 @@ int main(void)
 	delete(ptr_al);
 	return 0;
 }
+```
+ - [Volver al índice](#indice)
+
+# <a name="sort"></a> sort
+ - **Descripción:** Selecciona el algoritmo de ordenamiento dependiendo de la implementación.
+ - **Parámetros:** `(expr, compare)`
+   - `expr`: Recibe un puntero de tipo:
+     - `ArrayList`: Esto hace que la macro **sort** use el algoritmo *quicksort*.
+     - `LinkedList`: Esto hace que la macro **sort** use el algoritmo *mergesort*.
+   - `compare`: Recibe la dirección de una función que compara dos elementos.
+
+     El prototipo de esta función debe ser: `int compare(const void* p1, const void* p2);`
+     - Valor de retorno:
+       - Si la función retorna un valor menor a 0, es porque el elemento que apunta `p1` es menor al elemento que apunte
+`p2`.
+       - Si la función retorna un 0, es porque el elemento que apunta `p1` es igual al elemento que apunte `p2`.
+       - Si la función retorna un valor mayor a 0, es porque el elemento que apunta `p1` es mayor al elemento que apunte
+`p2`.
+ - **Valor de retorno:** Retorna `1` si la lista está vacía, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```C
+
 ```
  - [Volver al índice](#indice)
 
