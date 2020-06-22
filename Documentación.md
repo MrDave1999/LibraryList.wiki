@@ -98,7 +98,7 @@ int main(void)
 
 # <a name="iterator"></a> iterator
 
-- **Descripción:** Permite recorrer una colección de objetos sin la necesidad de conocer *detalles de implementación* (estos detalles nos indican como realmente se accede a los datos de la colección).
+- **Descripción:** Permite recorrer una colección de objetos sin la necesidad de conocer los *detalles de implementación* (estos detalles nos indican como realmente se accede a los datos de la colección).
 - **Funciones:**
     - **setDefault:** Inicializa la variable que usa el iterador para guardar la posición actual del elemento.
     - **hasNext:** Retorna `1` si hay más elementos que recorrer, de lo contrario, devuelve `0`.
