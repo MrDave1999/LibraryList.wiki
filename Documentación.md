@@ -116,7 +116,7 @@ int main(void)
 	ArrayList* al = newArrayList();
 	for(int i = 0; i != 10; ++i)
 		add(al, nums[i]);
-	/* Esto asigna el valor por defecto a las variables que use implícitamente el iterador. */
+	/* Esto asigna el valor por defecto a la variable que use el iterador. */
 	setDefault(al);
 	/* Verificamos si hay elementos en la lista. */
 	while(hasNext(al))
