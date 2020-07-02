@@ -26,6 +26,7 @@
 - [isEmpty](#isEmpty)
 - [bsort](#bsort)
 - [sort](#sort)
+- [reverse](#reverse)
 - [min](#min)
 - [max](#max)
 - [delete](#delete)
@@ -1037,7 +1038,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="sort"></a> sort
- - **Descripción:** Selecciona el algoritmo de ordenamiento dependiendo de la implementación.
+ - **Descripción:** Selecciona el algoritmo de ordenamiento dependiendo si es un *ArrayList* o *LinkedList*.
  - **Parámetros:** `(expr, compare)`
    - `expr`: Recibe un puntero de tipo:
      - `ArrayList`: Esto hace que la macro **sort** use el algoritmo *quicksort*.
@@ -1054,9 +1055,77 @@ int main(void)
  - **Valor de retorno:** Retorna `1` si la lista está vacía, de lo contrario, devuelve `0`.
  - **Ejemplo de uso:**
 ```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <lst/List.h>
+#define N 100
 
+int intCompare(const void* p1, const void* p2)
+{
+	return *(int*)p1 - *(int*)p2;
+}
+
+int main(void)
+{
+	srand(time(0));
+	ArrayList* list1 = newArrayList();
+	LinkedList* list2 = newLinkedList();
+	for(int i = 0; i != N; ++i)
+	{
+		add(list1, rand() % 1000);
+		add(list2, rand() % 1000);
+	}
+	
+	/* Ordena el ArrayList con el algoritmo quicksort. */
+	sort(list1, intCompare);
+	/* Imprimimos el ArrayList ordenado. */
+	foreach(int, num, list1)
+		printf("%d\n", *num);
+	
+	/* Ordena el LinkedList con el algoritmo mergesort. */
+	sort(list2, intCompare);
+	/* Imprimimos el LinkedList ordenado. */
+	foreach(int, num, list2)
+		printf("%d\n", *num);
+	
+	delete(list1);
+	delete(list2);
+	return 0;
+}
 ```
  - [Volver al índice](#indice)
+
+# <a name="reverse"> reverse
+
+- **Descripción:** Invierte los elementos de una lista.
+- **Parámetros:** `(expr)`
+    - `expr`: Recibe un puntero de tipo `ArrayList` o `LinkedList`.
+- **Valor de retorno:** Retorna `1` si la lista está vacía, de lo contrario, devuelve `0`.
+- **Ejemplo de uso:**
+```c
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	int nums[] = {1, 10, 5, 11, 5};
+	int size = sizeof nums / sizeof(int);
+	ArrayList* list = newArrayList();
+	for(int i = 0; i != size; ++i)
+		add(list, nums[i]);
+	
+	/* Invierte los elementos de la lista. */
+	reverse(list);
+	
+	/* Imprime los elementos al revés: 5, 11, 5, 10, 1 */
+	foreach(int, n, list)
+		printf("%d\n", *n);
+	
+	delete(list1);
+	return 0;
+}
+```
 
 # <a name="min"></a> min
  - **Descripción:** Obtiene el elemento menor de la lista.
