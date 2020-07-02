@@ -1126,6 +1126,7 @@ int main(void)
 	return 0;
 }
 ```
+ - [Volver al índice](#indice)
 
 # <a name="min"></a> min
  - **Descripción:** Obtiene el elemento menor de la lista.
