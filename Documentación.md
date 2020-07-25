@@ -67,7 +67,7 @@ int main(void)
 		newArrayList();
 	}
 	printf("LinkedList: %d\n", getCountStructs(LINKEDLIST));
-	printf("ArrayList: %d\n", getCountStructs(ArrayList));
+	printf("ArrayList: %d\n", getCountStructs(ARRAYLIST));
         return 0;
 }
 ```
