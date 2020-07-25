@@ -74,16 +74,38 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="disableFA"></a> disableFA
-- **Descripción:** 
-- **Parámetros:** 
-- **Valor de retorno:** 
+- **Descripción:** Inhabilita el contenedor que usa la biblioteca de forma interna. Cada vez que se crea una estructura (como por ejemplo un `ArrayList`) en memoria, se copia la dirección de dicho objeto en un contenedor y esto sirve para poder tener las referencias de todas las listas que han sido creadas en la RAM. 
+- **Parámetros:** Vació.
+- **Valor de retorno:** Vacío.
 - **Ejemplo de uso:**
 ```c
+#include <stdio.h>
 #include <lst/List.h>
 
 int main(void)
 {
-	return 0;
+	disableFA();
+	
+	for(int i = 0; i != 10; ++i)
+	{
+		/* 
+			Estos objetos no se guardarán en el contenedor
+			porque se invocó antes la función disableFA.
+		*/
+		newLinkedList();
+		newArrayList();
+	}
+	
+	/*
+		Como se inhabilitó el contenedor, el resultado en pantalla será 0.
+	*/
+	printf("LinkedList: %d\n", getCountStructs(LINKEDLIST));
+	printf("ArrayList: %d\n", getCountStructs(ARRAYLIST));
+	
+	/* La función freeAll no liberará nada porque el contenedor fue inhabilitado. */
+	freeAll(LINKEDLIST);
+	freeAll(ARRAYLIST);
+        return 0;
 }
 ```
  - [Volver al índice](#indice)
@@ -1241,7 +1263,7 @@ int main(void)
  - [Volver al índice](#indice)
 
 # <a name="delete"></a> delete
- - **Descripción:** Libera un objeto de tipo `List` con sus respectivos elementos.
+ - **Descripción:** Libera de memoria la estructura con sus respectivos elementos.
  - **Parámetros:** `(expr)`
    - `expr`: Recibe un puntero de tipo `ArrayList`, `LinkedList`, `LinkedQueue`, `LinkedStack`, `ArrayQueue` o `ArrayStack`.
  - **Valor de retorno:** Vacío.
