@@ -1,6 +1,6 @@
 # <a name="indice"></a> Índice
 - [getCountStructs](#getCountStructs)
-- [disableFA](#disableFA)
+- [disableCT](#disableCT)
 - [iterator](#iterator)
 - [foreach](#foreach)
 - [newLinkedList](#newLinkedList)
@@ -66,6 +66,7 @@ int main(void)
 		newLinkedList();
 		newArrayList();
 	}
+        //En pantalla debería de imprimir 10
 	printf("LinkedList: %d\n", getCountStructs(LINKEDLIST));
 	printf("ArrayList: %d\n", getCountStructs(ARRAYLIST));
         return 0;
@@ -73,7 +74,7 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-# <a name="disableFA"></a> disableFA
+# <a name="disableCT"></a> disableCT
 - **Descripción:** Inhabilita el contenedor que usa la biblioteca de forma interna. Cada vez que se crea una estructura (como por ejemplo un `ArrayList`) en memoria, se copia la dirección de dicho objeto en un contenedor y esto sirve para poder tener las referencias de todas las listas que han sido creadas en la RAM. 
 - **Parámetros:** Vació.
 - **Valor de retorno:** Vacío.
@@ -84,7 +85,7 @@ int main(void)
 
 int main(void)
 {
-	disableFA();
+	disableCT();
 	
 	for(int i = 0; i != 10; ++i)
 	{
