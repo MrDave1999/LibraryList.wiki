@@ -1,6 +1,6 @@
 # <a name="indice"></a> Índice
-- [registers](#registers)
-- [setContainer](#setContainer)
+- [getCountStructs](#getCountStructs)
+- [disableFA](#disableFA)
 - [iterator](#iterator)
 - [foreach](#foreach)
 - [newLinkedList](#newLinkedList)
@@ -20,6 +20,7 @@
 - [kremove](#kremove)
 - [removeAll](#removeAll)
 - [iremove](#iremove)
+- [rremove](#rremove)
 - [clear](#clear)
 - [find](#find)
 - [size](#size)
@@ -30,7 +31,7 @@
 - [min](#min)
 - [max](#max)
 - [delete](#delete)
-- [freeALL](#freeALL)
+- [freeAll](#freeAll)
 - [bSearch](#bSearch)
 - [bSearch_i](#bSearch_i)
 - [setCapacity](#setCapacity)
@@ -42,10 +43,17 @@
 - [getFront](#getFront)
 - [isFull](#isFull)
 
-# <a name="registers"></a> registers
-
-- **Declaración:** `extern LinkedList registers[MAX_LISTS];`
-- **Descripción:** El identificador `registers` es una variable externa en la cual da acceso a un **array de estructuras** y esto permite saber cuantas estructuras de datos hemos creado en nuestro programa.
+# <a name="getCountStructs"></a> getCountStructs
+- **Descripción:** Retorna la cantidad de estructuras que estén en memoria.
+- **Parámetros:** `(expr)`
+  - `expr`: Recibe únicamente las siguientes constantes:
+     - `LINKEDLIST`.
+     - `ARRAYLIST`.
+     - `ARRAYQUEUE`.
+     - `ARRAYSTACK`.
+     - `LINKEDQUEUE`.
+     - `LINKEDSTACK`.
+- **Valor de retorno:** Retorna la cantidad de estructuras que estén en memoria.
 - **Ejemplo de uso:**
 ```c
 #include <stdio.h>
@@ -53,45 +61,28 @@
 
 int main(void)
 {
-	/* Creamos 20 estructuras de datos con elementos vacíos */
 	for(int i = 0; i != 10; ++i)
 	{
 		newLinkedList();
 		newArrayList();
 	}
-
-	/* Imprimimos la cantidad de estructuras de datos */
-	printf("El programa tiene %d LinkedList\n", registers[LINKEDLIST].count);
-	printf("El programa tiene %d ArrayList\n", registers[ARRAYLIST].count);
-	
-	/* Liberamos todas las estructuras de datos */
-	freeALL();
-	return 0;
+	printf("LinkedList: %d\n", getCountStructs(LINKEDLIST));
+	printf("ArrayList: %d\n", getCountStructs(ArrayList));
+        return 0;
 }
 ```
  - [Volver al índice](#indice)
 
-# <a name="setContainer"></a> setContainer
-- **Descripción:** Inhabilita el contenedor donde se guarden las direcciones de cada objeto de tipo `ArrayList`, `LinkedList`, entre otros. Por defecto, el contenedor se encuentra habilitado.
-- **Parámetros:** `(value)`
-    - `value`: Si recibe el valor de `0`, inhabilita el contenedor, de lo contrario, si recibe `1`, lo habilita.
-- **Valor de retorno:** Vacío.
+# <a name="disableFA"></a> disableFA
+- **Descripción:** 
+- **Parámetros:** 
+- **Valor de retorno:** 
 - **Ejemplo de uso:**
 ```c
 #include <lst/List.h>
 
 int main(void)
 {
-	/* El contenedor quedó inhabilitado. */
-	setContainer(0);
-	/* Se crean dos objetos de tipo ArrayList y LinkedList. */
-	newArrayList();
-	newLinkedList();
-	/* 
-		Por lo tanto esta función no liberará de memoria
-		los objetos creados con newArrayList y newLinkedList.
-	*/
-	freeALL();
 	return 0;
 }
 ```
@@ -478,7 +469,9 @@ int main(void)
   
         foreach(double, num_d, ptr_lk)
           printf("%f\n", *num_d);
-	freeALL();
+
+	delete(ptr_al);
+        delete(ptr_lk);
 	return 0;
 }
 ```
@@ -697,7 +690,9 @@ int main(void)
         double* value = get(ptr_lk, -12);
         if(value == NULL)
           printf("Indice invalido!\n");
-	freeALL();
+	
+        delete(ptr_al);
+        delete(ptr_lk);
 	return 0;
 }
 ```
@@ -845,7 +840,8 @@ int main(void)
         /* Todos los elementos que sean menores que 23 serán eliminados */
         printf("Delete: %d\n", removeAll(ptr_lk , &key, intEquals_2));
 
-	freeALL();
+	delete(ptr_al);
+        delete(ptr_lk);
 	return 0;
 }
 ```
@@ -873,6 +869,48 @@ int main(void)
         printf("Delete: %d\n", iremove(ptr_al, 3));
 	delete(ptr_al);
 	return 0;
+}
+```
+ - [Volver al índice](#indice)
+
+# <a name="rremove"></a> rremove
+ - **Descripción:** Elimina uno o más elementos de la lista según su rango de índices.
+ - **Parámetros:** `(expr, indexFirst, indexEnd)`
+   - `expr`: Recibe un puntero de tipo `ArrayList` o `LinkedList`.
+   - `indexFirst`: Recibe el índice inferior.
+   - `indexEnd`: Recibe el índice superior.
+ - **Valor de retorno:** Retorna `1` si los índices están fuera de rango o si el índice inferior llega a ser mayor que el índice superior, de lo contrario, devuelve `0`.
+ - **Ejemplo de uso:**
+```C
+#include <stdio.h>
+#include <lst/List.h>
+
+int main(void)
+{
+	ArrayList* al = newArrayList();
+	
+	add(al, 10);
+	add(al, 11);
+	add(al, 5);
+	add(al, 15);
+	add(al, 1);
+	add(al, 0);
+	
+	/*
+		Esta función elimina los elementos que estén 
+		en la posición (o índice) del 1 al 4.
+	*/
+	rremove(al, 1, 4);
+	
+	/*
+		Imprime los elementos:
+		10 y 0.
+	*/
+	foreach(int, num, al)
+		printf("%d\n", *num);
+		
+	delete(al);
+        return 0;
 }
 ```
  - [Volver al índice](#indice)
@@ -1223,9 +1261,16 @@ int main(void)
 ```
  - [Volver al índice](#indice)
 
-# <a name="freeALL"></a> freeALL
- - **Descripción:** Libera todos los recursos que ocupe `LibraryList`.
- - **Parámetros:** Vacío.
+# <a name="freeAll"></a> freeAll
+ - **Descripción:** Libera todas las estructuras que estén en memoria.
+ - **Parámetros:** `(expr)`
+   - `expr`: Recibe únicamente las siguientes constantes:
+     - `LINKEDLIST`.
+     - `ARRAYLIST`.
+     - `ARRAYQUEUE`.
+     - `ARRAYSTACK`.
+     - `LINKEDQUEUE`.
+     - `LINKEDSTACK`.
  - **Valor de retorno:** Vacío.
  - **Ejemplo de uso:**
 ```C
@@ -1234,23 +1279,41 @@ int main(void)
 
 int main(void)
 {
-        /* Creamos un ArrayList vacío */
-	ArrayList* ptr_al = newArrayList();
-        /* Creamos un LinkedList vacío */
-        LinkedList* ptr_lk = newLinkedList();
-        /* Añadimos elementos al ArrayList */
-        add(ptr_al, 23);
-        add(ptr_al, 232);
-        add(ptr_al, 2222);
-        /* Añadimos elementos al LinkedList */
-        add(ptr_lk, "A");
-        add(ptr_lk, "b");
-        add(ptr_lk, "C");
-        /* 
-           La función freeALL libera los objetos al que apunte "ptr_al" y "ptr_lk" y también
-           libera la memoria que ocupe los elementos de la lista.
-        */
-        freeALL();
+	for(int i = 0; i != 10; ++i)
+		newArrayList();
+	
+	for(int i = 0; i != 5; ++i)
+	{
+		newLinkedQueue();
+		newLinkedStack();
+	}
+		
+	for(int i = 0; i != 4; ++i)
+	{
+		newArrayQueue(10);
+		newArrayStack(11);
+	}
+	
+	for(int i = 0; i != 6; ++i)
+		newLinkedList();
+	
+	for(int i = 0; i != 3; ++i)
+		newSortedList(NULL);
+	
+	printf("ArrayList: %d\n", getCountStructs(ARRAYLIST));
+	printf("LinkedList: %d\n", getCountStructs(LINKEDLIST));
+	printf("ArrayStack: %d\n", getCountStructs(ARRAYSTACK));
+	printf("ArrayQueue: %d\n", getCountStructs(ARRAYQUEUE));
+	printf("LinkedStack: %d\n", getCountStructs(LINKEDSTACK));
+	printf("LinkedQueue: %d\n", getCountStructs(LINKEDQUEUE));	
+	
+	freeAll(ARRAYLIST);
+	freeAll(LINKEDLIST);
+	freeAll(ARRAYSTACK);
+	freeAll(ARRAYQUEUE);
+	freeAll(LINKEDSTACK);
+	freeAll(LINKEDQUEUE);
+
 	return 0;
 }
 ```
