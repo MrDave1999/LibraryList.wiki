@@ -91,7 +91,7 @@ int main(void)
 	{
 		/* 
 			Estos objetos no se guardarán en el contenedor
-			porque se invocó antes la función disableFA.
+			porque se invocó antes la función disableCT.
 		*/
 		newLinkedList();
 		newArrayList();
